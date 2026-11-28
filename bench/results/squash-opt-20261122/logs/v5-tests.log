@@ -1,0 +1,77 @@
+   Compiling btrcmpr v0.1.0 (/srv/nvme/btrcmpr)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.11s
+     Running unittests src/lib.rs (target/debug/deps/btrcmpr-dd42d1fd3269df3b)
+
+running 35 tests
+test delta16::tests::widths_wraparound_and_short_tail ... ok
+test grammar::tests::historical_phrase_block_matches_the_supported_wire_mode ... ok
+test grammar::worddag::bookpack::tests::parent_predictions_reset_per_width_and_reject_out_of_range_children ... ok
+test grammar::tests::numeric_price_classes_preserve_boundaries ... ok
+test grammar::worddag::bookpack::tests::a_compressed_dictionary_byte_field_cannot_contain_a_nested_frame ... ok
+test grammar::worddag::shared::wordpool::tests::learned_cross_worker_pairs_remain_independently_decodable ... ok
+test grammar::wordpipe::tests::pipelined_copies_preserve_all_widths_and_guard_bytes ... ok
+test huff::short::tests::disjoint_alphabet_and_truncation ... ok
+test jpeg::tests::stuffed_scan_round_trip_and_markers ... ok
+test layout::tests::layout_index_covers_every_byte_once ... ok
+test grammar::worddag::tests::shared_phrases_restore_and_reject_bad_tables ... ok
+test lz::lengthword::tests::speculative_reads_handle_nearby_sources_partial_words_and_arbitrary_anchors ... ok
+test lz::pages::tests::carries_offsets_and_history_and_rejects_damaged_page ... ok
+test context::tests::internal_and_external_alphabets_with_unequal_lanes ... ok
+test lz::pairhead::tests::one_word_supplies_two_keys_and_deferred_second_load_preserves_native_parse ... ok
+test lz::preset_tests::mixed_far_lanes_advance_only_the_marked_offsets ... ok
+test lz::preset_tests::rejecting_a_short_match_after_lookahead ... ok
+test lz::quicktwo::tests::speculative_second_slot_preserves_the_single_probe_parse ... ok
+test grammar::worddag::shared::tests::shared_dictionary_is_serialized_and_workers_can_change ... ok
+test mixed::tests::native_mixtures_restore_from_the_serialized_layout ... ok
+test lz::preset_tests::far_references_and_short_matches ... ok
+test lz::sharedentropy::tests::independent_frames_restore_across_regions_and_short_last_pilot ... ok
+test palette::fixedpalette::tests::reused_models_cover_unseen_bytes_and_pair_tables_match_scalar_bytes ... ok
+test object::tests::adaptive_banks_restore_across_partial_vector_spans ... ok
+test object::tests::bank_and_plane_scatter_roundtrip ... ok
+test periodic::tests::tiles_and_tails_match_row_major_indices ... ok
+test palette::tests::varied_distributions_and_tails ... ok
+test palette::rankgroups::tests::layouts_cover_an_uneven_alphabet_and_restore_its_last_short_group ... ok
+test record::tests::record_widths_tails_wraparound_and_scatter ... ok
+test pixel::tests::old_archives_and_all_adjacent_tails ... ok
+test sorted::tests::suffix_order_and_parallel_inverse ... ok
+test weight::tests::skewed_data_produces_a_bounded_complete_partition ... ok
+test signalgrid::tests::floor_composition_and_wrapped_residuals_restore_edges_and_tails ... ok
+test record::recordfast::tests::same_width_and_full_record_for_all_inputs ... ok
+test lz::dspan::tests::checked_lanes_restore_short_repeated_and_four_byte_offsets ... ok
+
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.96s
+
+     Running unittests src/main.rs (target/debug/deps/btrcmpr-d9279f88f6c2b7b0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/compare.rs (target/debug/deps/compare-2fea9182056a6620)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/codec.rs (target/debug/deps/codec-6467609249793f98)
+
+running 4 tests
+test corrupt_block_is_bounded ... ok
+test sixteen_bit_prediction_with_outliers_and_odd_tail ... ok
+test presets_roundtrip_and_reject_invalid_levels ... ok
+test roundtrip_boundaries_and_parallel_archive ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running unittests examples/decode_loop.rs (target/debug/examples/decode_loop-b3cf2a4953079f21)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/profile.rs (target/debug/examples/profile-f3c4f0f77a7a513a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

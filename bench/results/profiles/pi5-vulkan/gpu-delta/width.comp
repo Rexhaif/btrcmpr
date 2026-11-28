@@ -1,0 +1,13 @@
+#version 450
+layout(local_size_x=64) in;
+layout(set=0,binding=0,std430) readonly buffer Samples {uvec4 words[];};
+layout(set=0,binding=1,std430) readonly buffer Parameters {uint groups;uint per_block;};
+layout(set=0,binding=2,std430) writeonly buffer Widths {uint widths[];};
+uvec4 zig(uvec4 a,uvec4 b){uvec4 d=(a-b)&65535u;return ((d<<1u)^(-(d>>15u)))&65535u;}
+void main(){
+ uint i=gl_GlobalInvocationID.x;if(i>=groups)return;
+ uvec4 x=words[2u*i], y=words[2u*i+1u], hi=x>>16u, hj=y>>16u;
+ uint prev=(i%per_block==0u)?0u:(words[2u*i-1u].w>>16u);
+ uvec4 a=zig(x,uvec4(prev,hi.xyz))|zig(hi,x)|zig(y,uvec4(hi.w,hj.xyz))|zig(hj,y);
+ widths[i]=uint(findMSB(a.x|a.y|a.z|a.w)+1);
+}

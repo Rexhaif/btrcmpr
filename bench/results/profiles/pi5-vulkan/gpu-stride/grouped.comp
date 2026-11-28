@@ -1,0 +1,14 @@
+#version 450
+layout(local_size_x=64) in;
+layout(set=0,binding=0,std430) readonly buffer Samples{uint w[];};
+layout(set=0,binding=1,std430) readonly buffer Anchors{uint a[];};
+layout(set=0,binding=2,std430) writeonly buffer Scores{uint outp[];};
+shared uint base[48],val[48];
+uint at(uint i){return (w[i>>1]>>((i&1u)*16u))&65535u;}
+void main(){
+ uint id=gl_GlobalInvocationID.x,k=gl_LocalInvocationID.x,j=gl_WorkGroupID.y;
+ if(k<48u){uint i=a[j*48u+k];base[k]=i;val[k]=at(i);}barrier();if(id>=8161u)return;
+ uint sum=0u;
+ for(uint k=0u;k<48u;++k){sum+=min(256u,uint(abs(int(val[k])-int(at(base[k]-id-32u)))));}
+ outp[j*8161u+id]=sum;
+}

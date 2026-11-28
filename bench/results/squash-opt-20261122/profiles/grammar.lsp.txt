@@ -1,0 +1,25 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 2K of event 'cycles:u'
+# Event count (approx.): 57824287
+#
+# Overhead  Command  Shared Object          Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+# ........  .......  .....................  ...................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    64.04%  profile  libc.so.6              [.] 0x00000000000a3b68
+    12.74%  profile  profile                [.] btrcmpr::lz::encode_level
+     3.46%  profile  profile                [.] btrcmpr::ans::put_config
+     2.25%  profile  profile                [.] btrcmpr::huff::put
+     2.07%  profile  profile                [.] alloc::collections::binary_heap::BinaryHeap<T,A>::pop
+     1.58%  profile  libc.so.6              [.] 0x00000000001437e0
+     1.44%  profile  libc.so.6              [.] 0x0000000000143540
+     1.18%  profile  libc.so.6              [.] 0x0000000000096380
+     1.05%  profile  profile                [.] core::slice::sort::shared::smallsort::small_sort_network
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

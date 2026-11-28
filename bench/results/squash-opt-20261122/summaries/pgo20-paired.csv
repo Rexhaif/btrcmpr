@@ -1,0 +1,9 @@
+file,level,codec,raw,archive,enc,dec,rounds
+grammar.lsp,1,btrcmpr,3721,1482,7.5778e-05,1.9696e-05,7
+grammar.lsp,1,zstd,3721,1683,0.000127408,7.8937e-05,7
+xargs.1,1,btrcmpr,4227,2003,9.0019e-05,2.3974e-05,7
+xargs.1,1,zstd,4227,2340,0.000159149,8.2241e-05,7
+fields.c,1,btrcmpr,11150,3638,0.000168167,4.0799e-05,7
+fields.c,1,zstd,11150,4305,0.000210278,9.5582e-05,7
+cp.html,1,btrcmpr,24603,9155,0.000257575,5.3563e-05,7
+cp.html,1,zstd,24603,10122,0.000124796,7.5249e-05,7

@@ -1,0 +1,155 @@
+warning: Missing auto-load script at offset 0 in section .debug_gdb_scripts
+of file /srv/nvme/btrcmpr/target/release/compare.
+Use `info auto-load python-scripts [REGEXP]' to list them.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/aarch64-linux-gnu/libthread_db.so.1".
+threads=4, measured rounds=5, zstd version=10507, level=1
+file,codec,raw_bytes,compressed_bytes,compress_MBps,decompress_MBps
+[New Thread 0x7ff1a7af20 (LWP 1329)]
+[New Thread 0x7ff186af20 (LWP 1330)]
+[New Thread 0x7ff1555f20 (LWP 1331)]
+[Thread 0x7ff1555f20 (LWP 1331) exited]
+[Thread 0x7ff186af20 (LWP 1330) exited]
+[Thread 0x7ff1a7af20 (LWP 1329) exited]
+[New Thread 0x7ff1555f20 (LWP 1332)]
+[New Thread 0x7ff186af20 (LWP 1333)]
+[New Thread 0x7ff1a7af20 (LWP 1334)]
+[Thread 0x7ff1a7af20 (LWP 1334) exited]
+[Thread 0x7ff1555f20 (LWP 1332) exited]
+[Thread 0x7ff186af20 (LWP 1333) exited]
+[New Thread 0x7ff1a7af20 (LWP 1335)]
+[New Thread 0x7ff186af20 (LWP 1336)]
+[New Thread 0x7ff1555f20 (LWP 1337)]
+[Thread 0x7ff1555f20 (LWP 1337) exited]
+[Thread 0x7ff1a7af20 (LWP 1335) exited]
+[Thread 0x7ff186af20 (LWP 1336) exited]
+[New Thread 0x7ff1555f20 (LWP 1338)]
+[New Thread 0x7ff186af20 (LWP 1339)]
+[New Thread 0x7ff1a7af20 (LWP 1340)]
+[Thread 0x7ff186af20 (LWP 1339) exited]
+[Thread 0x7ff1555f20 (LWP 1338) exited]
+[Thread 0x7ff1a7af20 (LWP 1340) exited]
+[New Thread 0x7ff1a7af20 (LWP 1341)]
+[New Thread 0x7ff186af20 (LWP 1342)]
+[New Thread 0x7ff1555f20 (LWP 1343)]
+[Thread 0x7ff1555f20 (LWP 1343) exited]
+[Thread 0x7ff186af20 (LWP 1342) exited]
+[Thread 0x7ff1a7af20 (LWP 1341) exited]
+[New Thread 0x7ff1555f20 (LWP 1344)]
+[New Thread 0x7ff186af20 (LWP 1345)]
+[New Thread 0x7ff1a7af20 (LWP 1346)]
+[Thread 0x7ff1a7af20 (LWP 1346) exited]
+[Thread 0x7ff186af20 (LWP 1345) exited]
+[Thread 0x7ff1555f20 (LWP 1344) exited]
+[New Thread 0x7ff1a7af20 (LWP 1347)]
+[New Thread 0x7ff186af20 (LWP 1348)]
+[New Thread 0x7ff1555f20 (LWP 1349)]
+[Thread 0x7ff186af20 (LWP 1348) exited]
+[Thread 0x7ff1a7af20 (LWP 1347) exited]
+[Thread 0x7ff1555f20 (LWP 1349) exited]
+[New Thread 0x7ff1555f20 (LWP 1350)]
+[New Thread 0x7ff186af20 (LWP 1351)]
+[New Thread 0x7ff1a7af20 (LWP 1352)]
+[Thread 0x7ff1555f20 (LWP 1350) exited]
+[Thread 0x7ff186af20 (LWP 1351) exited]
+[Thread 0x7ff1a7af20 (LWP 1352) exited]
+[New Thread 0x7ff1a7af20 (LWP 1353)]
+[New Thread 0x7ff186af20 (LWP 1354)]
+[New Thread 0x7ff1555f20 (LWP 1355)]
+[Thread 0x7ff1a7af20 (LWP 1353) exited]
+[Thread 0x7ff1555f20 (LWP 1355) exited]
+[Thread 0x7ff186af20 (LWP 1354) exited]
+[New Thread 0x7ff1555f20 (LWP 1356)]
+[New Thread 0x7ff186af20 (LWP 1357)]
+[New Thread 0x7ff1a7af20 (LWP 1358)]
+[Thread 0x7ff1555f20 (LWP 1356) exited]
+[Thread 0x7ff186af20 (LWP 1357) exited]
+[Thread 0x7ff1a7af20 (LWP 1358) exited]
+[New Thread 0x7ff1a7af20 (LWP 1359)]
+[New Thread 0x7ff186af20 (LWP 1360)]
+[New Thread 0x7ff1555f20 (LWP 1361)]
+[Thread 0x7ff1a7af20 (LWP 1359) exited]
+[Thread 0x7ff1555f20 (LWP 1361) exited]
+[Thread 0x7ff186af20 (LWP 1360) exited]
+[New Thread 0x7ff1555f20 (LWP 1362)]
+[New Thread 0x7ff186af20 (LWP 1363)]
+[New Thread 0x7ff1a7af20 (LWP 1364)]
+[Thread 0x7ff1555f20 (LWP 1362) exited]
+[Thread 0x7ff186af20 (LWP 1363) exited]
+[Thread 0x7ff1a7af20 (LWP 1364) exited]
+[New Thread 0x7ff1a7af20 (LWP 1365)]
+[New Thread 0x7ff186af20 (LWP 1366)]
+[New Thread 0x7ff1555f20 (LWP 1367)]
+[Thread 0x7ff1a7af20 (LWP 1365) exited]
+[Thread 0x7ff1555f20 (LWP 1367) exited]
+[Thread 0x7ff186af20 (LWP 1366) exited]
+[New Thread 0x7ff1555f20 (LWP 1368)]
+[New Thread 0x7ff186af20 (LWP 1369)]
+[New Thread 0x7ff1a7af20 (LWP 1370)]
+[Thread 0x7ff186af20 (LWP 1369) exited]
+[Thread 0x7ff1555f20 (LWP 1368) exited]
+[Thread 0x7ff1a7af20 (LWP 1370) exited]
+[New Thread 0x7ff1a7af20 (LWP 1371)]
+[New Thread 0x7ff186af20 (LWP 1372)]
+[New Thread 0x7ff1555f20 (LWP 1373)]
+[Thread 0x7ff186af20 (LWP 1372) exited]
+[Thread 0x7ff1a7af20 (LWP 1371) exited]
+[Thread 0x7ff1555f20 (LWP 1373) exited]
+[New Thread 0x7ff1555f20 (LWP 1374)]
+[New Thread 0x7ff186af20 (LWP 1375)]
+[New Thread 0x7ff1a7af20 (LWP 1376)]
+[Thread 0x7ff1555f20 (LWP 1374) exited]
+[Thread 0x7ff1a7af20 (LWP 1376) exited]
+[Thread 0x7ff186af20 (LWP 1375) exited]
+[New Thread 0x7ff1a7af20 (LWP 1377)]
+[New Thread 0x7ff186af20 (LWP 1378)]
+[New Thread 0x7ff1555f20 (LWP 1379)]
+[Thread 0x7ff1a7af20 (LWP 1377) exited]
+[Thread 0x7ff186af20 (LWP 1378) exited]
+[Thread 0x7ff1555f20 (LWP 1379) exited]
+[New Thread 0x7ff1555f20 (LWP 1380)]
+[New Thread 0x7ff186af20 (LWP 1381)]
+[New Thread 0x7ff1a7af20 (LWP 1382)]
+[Thread 0x7ff1555f20 (LWP 1380) exited]
+[Thread 0x7ff186af20 (LWP 1381) exited]
+[Thread 0x7ff1a7af20 (LWP 1382) exited]
+[New Thread 0x7ff1a7af20 (LWP 1383)]
+[New Thread 0x7ff186af20 (LWP 1384)]
+[New Thread 0x7ff1555f20 (LWP 1385)]
+[Thread 0x7ff186af20 (LWP 1384) exited]
+[Thread 0x7ff1555f20 (LWP 1385) exited]
+
+Thread 56 "compare" received signal SIGSEGV, Segmentation fault.
+[Switching to Thread 0x7ff1a7af20 (LWP 1383)]
+btrcmpr::lz::pairhead::check_gen () at src/lz/pairhead.rs:101
+101	    let history = unsafe { s.as_ptr().add(q).cast::<u64>().read_unaligned() }.to_le();
+#0  btrcmpr::lz::pairhead::check_gen () at src/lz/pairhead.rs:101
+#1  btrcmpr::lz::pairhead::parse_fast<7, 14, 1, btrcmpr::lz::emitoffset::parsed_into::{closure_env#0}<35, 0>> () at src/lz/pairhead.rs:150
+#2  0x00000055555b243c in btrcmpr::lz::pairhead::walk_fast::{closure#0}<btrcmpr::lz::emitoffset::parsed_into::{closure_env#0}<35, 0>> () at src/lz/pairhead.rs:198
+#3  std::thread::local::{impl#6}::with_borrow_mut::{closure#0}<btrcmpr::lz::pairhead::PairBuf, btrcmpr::lz::pairhead::walk_fast::{closure_env#0}<btrcmpr::lz::emitoffset::parsed_into::{closure_env#0}<35, 0>>, usize> () at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/thread/local.rs:757
+#4  std::thread::local::LocalKey::try_with<core::cell::RefCell<btrcmpr::lz::pairhead::PairBuf>, std::thread::local::{impl#6}::with_borrow_mut::{closure_env#0}<btrcmpr::lz::pairhead::PairBuf, btrcmpr::lz::pairhead::walk_fast::{closure_env#0}<btrcmpr::lz::emitoffset::parsed_into::{closure_env#0}<35, 0>>, usize>, usize> () at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/thread/local.rs:513
+#5  std::thread::local::LocalKey::with<core::cell::RefCell<btrcmpr::lz::pairhead::PairBuf>, std::thread::local::{impl#6}::with_borrow_mut::{closure_env#0}<btrcmpr::lz::pairhead::PairBuf, btrcmpr::lz::pairhead::walk_fast::{closure_env#0}<btrcmpr::lz::emitoffset::parsed_into::{closure_env#0}<35, 0>>, usize>, usize> () at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/thread/local.rs:477
+#6  std::thread::local::LocalKey::with_borrow_mut<btrcmpr::lz::pairhead::PairBuf, btrcmpr::lz::pairhead::walk_fast::{closure_env#0}<btrcmpr::lz::emitoffset::parsed_into::{closure_env#0}<35, 0>>, usize> () at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/thread/local.rs:757
+#7  btrcmpr::lz::pairhead::walk_fast<btrcmpr::lz::emitoffset::parsed_into::{closure_env#0}<35, 0>> () at src/lz/pairhead.rs:193
+#8  btrcmpr::lz::emitoffset::parsed_into<35, 0> () at src/lz/emitoffset.rs:196
+#9  btrcmpr::lz::emitoffset::grouped::{closure#0}<35, 0> () at src/lz/emitoffset.rs:147
+#10 std::thread::local::{impl#6}::with_borrow_mut::{closure#0}<btrcmpr::lz::Streams, btrcmpr::lz::emitoffset::grouped::{closure_env#0}<35, 0>, alloc::vec::Vec<u8, alloc::alloc::Global>> () at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/thread/local.rs:757
+#11 std::thread::local::LocalKey::try_with<core::cell::RefCell<btrcmpr::lz::Streams>, std::thread::local::{impl#6}::with_borrow_mut::{closure_env#0}<btrcmpr::lz::Streams, btrcmpr::lz::emitoffset::grouped::{closure_env#0}<35, 0>, alloc::vec::Vec<u8, alloc::alloc::Global>>, alloc::vec::Vec<u8, alloc::alloc::Global>> () at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/thread/local.rs:513
+#12 std::thread::local::LocalKey::with<core::cell::RefCell<btrcmpr::lz::Streams>, std::thread::local::{impl#6}::with_borrow_mut::{closure_env#0}<btrcmpr::lz::Streams, btrcmpr::lz::emitoffset::grouped::{closure_env#0}<35, 0>, alloc::vec::Vec<u8, alloc::alloc::Global>>, alloc::vec::Vec<u8, alloc::alloc::Global>> () at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/thread/local.rs:477
+#13 0x0000005555617e04 in std::thread::local::LocalKey::with_borrow_mut<btrcmpr::lz::Streams, btrcmpr::lz::emitoffset::grouped::{closure_env#0}<35, 0>, alloc::vec::Vec<u8, alloc::alloc::Global>> () at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/thread/local.rs:757
+#14 btrcmpr::lz::emitoffset::grouped<35, 0> () at src/lz/emitoffset.rs:145
+#15 btrcmpr::lz::emitoffset::archive () at src/lz/emitoffset.rs:244
+#16 btrcmpr::lz::quick_core<1> () at src/lz.rs:1737
+#17 btrcmpr::lz::quick<1> () at src/lz.rs:1730
+#18 btrcmpr::lz::encode_level<true> () at src/lz.rs:1722
+#19 0x00000055555d49c8 in btrcmpr::encode_archive () at src/lib.rs:691
+   0x55555f6f84 <_ZN7btrcmpr2lz8pairhead10parse_fast17h5d5d37e0a69a2262E+452>:	eor	w11, w14, w10
+   0x55555f6f88 <_ZN7btrcmpr2lz8pairhead10parse_fast17h5d5d37e0a69a2262E+456>:	lsr	w11, w11, #21
+   0x55555f6f8c <_ZN7btrcmpr2lz8pairhead10parse_fast17h5d5d37e0a69a2262E+460>:	cbnz	w11, 0x55555f6fc0 <_ZN7btrcmpr2lz8pairhead10parse_fast17h5d5d37e0a69a2262E+512>
+   0x55555f6f90 <_ZN7btrcmpr2lz8pairhead10parse_fast17h5d5d37e0a69a2262E+464>:	and	x10, x10, #0x1fffff
+=> 0x55555f6f94 <_ZN7btrcmpr2lz8pairhead10parse_fast17h5d5d37e0a69a2262E+468>:	ldr	x11, [x21, x10]
+   0x55555f6f98 <_ZN7btrcmpr2lz8pairhead10parse_fast17h5d5d37e0a69a2262E+472>:	eor	x11, x11, x9
+   0x55555f6f9c <_ZN7btrcmpr2lz8pairhead10parse_fast17h5d5d37e0a69a2262E+476>:	cbnz	w11, 0x55555f6fc0 <_ZN7btrcmpr2lz8pairhead10parse_fast17h5d5d37e0a69a2262E+512>
+   0x55555f6fa0 <_ZN7btrcmpr2lz8pairhead10parse_fast17h5d5d37e0a69a2262E+480>:	and	x14, x11, #0xff00000000
+   0x55555f6fa4 <_ZN7btrcmpr2lz8pairhead10parse_fast17h5d5d37e0a69a2262E+484>:	sub	x15, x26, x10
+   0x55555f6fa8 <_ZN7btrcmpr2lz8pairhead10parse_fast17h5d5d37e0a69a2262E+488>:	cmp	x15, x27

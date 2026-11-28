@@ -1,0 +1,3 @@
+threads=1, measured rounds=4, zstd version=10507, level=3
+file,codec,raw_bytes,compressed_bytes,compress_MBps,decompress_MBps
+/srv/nvme/btrcmpr/bench/data/enwik8,btrcmpr,100000000,40130017,75.12,313.21

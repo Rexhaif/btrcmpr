@@ -1,0 +1,30 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 2K of event 'cycles:u'
+# Event count (approx.): 240807224
+#
+# Overhead       Samples        Period  Command  Shared Object     Symbol                                                                                           
+# ........  ............  ............  .......  ................  .................................................................................................
+#
+    32.89%           792      79202376  profile  profile           [.] btrcmpr::lz::pairhead::walk
+    17.48%           421      42101263  profile  profile           [.] btrcmpr::pdfstreams::detect
+     7.64%           184      18400552  profile  profile           [.] btrcmpr::lz::emitoffset::parsed_into::{{closure}}
+     7.23%           174      17400522  profile  profile           [.] btrcmpr::palette::write_groups
+     6.15%           148      14800444  profile  profile           [.] btrcmpr::ans::put_config
+     5.65%           136      13600408  profile  profile           [.] btrcmpr::huff::short::put
+     2.91%            70       7000210  profile  profile           [.] btrcmpr::huff::lengths
+     2.49%            60       6000180  profile  profile           [.] btrcmpr::ans::fast_log
+     2.41%            58       5800174  profile  profile           [.] btrcmpr::palette::rankgroups::plan
+     1.54%            37       3700111  profile  profile           [.] core::slice::sort::unstable::quicksort::quicksort
+     1.50%            36       3600108  profile  profile           [.] btrcmpr::pixel::detect
+     1.45%            35       3500105  profile  libc.so.6         [.] 0x00000000000a3b68
+     1.33%            32       3200096  profile  profile           [.] btrcmpr::huff::codes
+     1.20%            29       2900087  profile  profile           [.] btrcmpr::alphabet::put
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

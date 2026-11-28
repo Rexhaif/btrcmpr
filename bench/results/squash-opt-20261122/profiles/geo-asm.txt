@@ -1,0 +1,1262 @@
+ Percent |	Source code & Disassembly of profile for cycles:u (1 samples, percent: local period)
+----------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3     Disassembly of section .text:
+         :
+         : 5     00000000000b1730 <btrcmpr::lz::decode>:
+    0.00 :   b1730:  str     d8, [sp, #-112]!
+    0.00 :   b1734:  stp     x29, x30, [sp, #16]
+    0.00 :   b1738:  stp     x28, x27, [sp, #32]
+    0.00 :   b173c:  stp     x26, x25, [sp, #48]
+    0.00 :   b1740:  stp     x24, x23, [sp, #64]
+    0.00 :   b1744:  stp     x22, x21, [sp, #80]
+    0.00 :   b1748:  stp     x20, x19, [sp, #96]
+    0.00 :   b174c:  add     x29, sp, #0x10
+    0.00 :   b1750:  sub     sp, sp, #0x820
+    0.00 :   b1754:  str     xzr, [sp]
+    0.00 :   b1758:  mov     x28, x3
+    0.00 :   b175c:  mov     x27, x2
+    0.00 :   b1760:  stp     x0, x1, [sp, #416]
+    0.00 :   b1764:  lsr     x1, x3, #2
+    0.00 :   b1768:  add     x8, sp, #0x1b0
+    0.00 :   b176c:  add     x0, sp, #0x1a0
+    0.00 :   b1770:  mov     x2, xzr
+    0.00 :   b1774:  bl      2e8c0 <btrcmpr::ans::get_context>
+    0.00 :   b1778:  ldp     x20, x19, [sp, #432]
+    0.00 :   b177c:  mov     x8, #0x8000000000000001         // #-9223372036854775807
+    0.00 :   b1780:  cmp     x20, x8
+    0.00 :   b1784:  b.eq    b184c <btrcmpr::lz::decode+0x11c>  // b.none
+    0.00 :   b1788:  ldr     x26, [sp, #448]
+    0.00 :   b178c:  add     x8, sp, #0x1b0
+    0.00 :   b1790:  add     x0, sp, #0x1a0
+    0.00 :   b1794:  mov     x1, x26
+    0.00 :   b1798:  mov     x2, x19
+    0.00 :   b179c:  mov     x3, x26
+    0.00 :   b17a0:  bl      2e8c0 <btrcmpr::ans::get_context>
+    0.00 :   b17a4:  ldp     x22, x21, [sp, #432]
+    0.00 :   b17a8:  mov     x8, #0x8000000000000001         // #-9223372036854775807
+    0.00 :   b17ac:  cmp     x22, x8
+    0.00 :   b17b0:  b.eq    b1830 <btrcmpr::lz::decode+0x100>  // b.none
+    0.00 :   b17b4:  ldr     x8, [sp, #448]
+    0.00 :   b17b8:  cmp     x8, x26
+    0.00 :   b17bc:  b.ne    b1874 <btrcmpr::lz::decode+0x144>  // b.any
+    0.00 :   b17c0:  add     x8, sp, #0x1b0
+    0.00 :   b17c4:  add     x0, sp, #0x1a0
+    0.00 :   b17c8:  mov     x1, x28
+    0.00 :   b17cc:  mov     x2, xzr
+    0.00 :   b17d0:  bl      2e8c0 <btrcmpr::ans::get_context>
+    0.00 :   b17d4:  ldp     x9, x23, [sp, #432]
+    0.00 :   b17d8:  mov     x8, #0x8000000000000001         // #-9223372036854775807
+    0.00 :   b17dc:  cmp     x9, x8
+    0.00 :   b17e0:  b.eq    b1824 <btrcmpr::lz::decode+0xf4>  // b.none
+    0.00 :   b17e4:  stur    x9, [x29, #-8]
+    0.00 :   b17e8:  ldr     x24, [sp, #448]
+    0.00 :   b17ec:  add     x8, sp, #0x1b0
+    0.00 :   b17f0:  add     x0, sp, #0x1a0
+    0.00 :   b17f4:  mov     x1, x28
+    0.00 :   b17f8:  mov     x2, xzr
+    0.00 :   b17fc:  bl      2e8c0 <btrcmpr::ans::get_context>
+    0.00 :   b1800:  ldp     x9, x25, [sp, #432]
+    0.00 :   b1804:  mov     x8, #0x8000000000000001         // #-9223372036854775807
+    0.00 :   b1808:  str     x9, [sp, #400]
+    0.00 :   b180c:  cmp     x9, x8
+    0.00 :   b1810:  b.ne    b18a8 <btrcmpr::lz::decode+0x178>  // b.any
+    0.00 :   b1814:  ldur    x24, [x29, #-8]
+    0.00 :   b1818:  tst     x24, #0x7fffffffffffffff
+    0.00 :   b181c:  b.ne    b2878 <btrcmpr::lz::decode+0x1148>  // b.any
+    0.00 :   b1820:  mov     x23, x25
+    0.00 :   b1824:  tst     x22, #0x7fffffffffffffff
+    0.00 :   b1828:  b.ne    b1894 <btrcmpr::lz::decode+0x164>  // b.any
+    0.00 :   b182c:  mov     x21, x23
+    0.00 :   b1830:  tst     x20, #0x7fffffffffffffff
+    0.00 :   b1834:  b.eq    b1848 <btrcmpr::lz::decode+0x118>  // b.none
+    0.00 :   b1838:  mov     x0, x19
+    0.00 :   b183c:  mov     x1, x20
+    0.00 :   b1840:  mov     w2, #0x1                        // #1
+    0.00 :   b1844:  bl      1ecb0 <__rustc::__rust_dealloc>
+    0.00 :   b1848:  mov     x19, x21
+    0.00 :   b184c:  mov     x0, x19
+    0.00 :   b1850:  add     sp, sp, #0x820
+    0.00 :   b1854:  ldp     x20, x19, [sp, #96]
+    0.00 :   b1858:  ldp     x22, x21, [sp, #80]
+    0.00 :   b185c:  ldp     x24, x23, [sp, #64]
+    0.00 :   b1860:  ldp     x26, x25, [sp, #48]
+    0.00 :   b1864:  ldp     x28, x27, [sp, #32]
+    0.00 :   b1868:  ldp     x29, x30, [sp, #16]
+    0.00 :   b186c:  ldr     d8, [sp], #112
+    0.00 :   b1870:  ret
+    0.00 :   b1874:  adrp    x1, 10f000 <anon.322992d471a60381412721a9deb4ac4d.11.llvm.8414083488130068899+0x145>
+    0.00 :   b1878:  add     x1, x1, #0x976
+    0.00 :   b187c:  mov     w0, #0x15                       // #21
+    0.00 :   b1880:  mov     w2, #0x18                       // #24
+    0.00 :   b1884:  bl      d41d0 <<std::io::error::Error>::new::<&str>>
+    0.00 :   b1888:  mov     x23, x0
+    0.00 :   b188c:  tst     x22, #0x7fffffffffffffff
+    0.00 :   b1890:  b.eq    b182c <btrcmpr::lz::decode+0xfc>  // b.none
+    0.00 :   b1894:  mov     x0, x21
+    0.00 :   b1898:  mov     x1, x22
+    0.00 :   b189c:  mov     w2, #0x1                        // #1
+    0.00 :   b18a0:  bl      1ecb0 <__rustc::__rust_dealloc>
+    0.00 :   b18a4:  b       b182c <btrcmpr::lz::decode+0xfc>
+    0.00 :   b18a8:  ldr     x8, [sp, #448]
+    0.00 :   b18ac:  str     x8, [sp, #368]
+    0.00 :   b18b0:  add     x8, sp, #0x1b0
+    0.00 :   b18b4:  add     x0, sp, #0x1a0
+    0.00 :   b18b8:  add     x1, x26, #0x10
+    0.00 :   b18bc:  mov     x2, xzr
+    0.00 :   b18c0:  bl      2e8c0 <btrcmpr::ans::get_context>
+    0.00 :   b18c4:  ldp     x9, x8, [sp, #432]
+    0.00 :   b18c8:  str     x8, [sp, #408]
+    0.00 :   b18cc:  mov     x8, #0x8000000000000001         // #-9223372036854775807
+    0.00 :   b18d0:  str     x9, [sp, #384]
+    0.00 :   b18d4:  cmp     x9, x8
+    0.00 :   b18d8:  b.ne    b18e8 <btrcmpr::lz::decode+0x1b8>  // b.any
+    0.00 :   b18dc:  ldr     x26, [sp, #400]
+    0.00 :   b18e0:  ldur    x24, [x29, #-8]
+    0.00 :   b18e4:  b       b2854 <btrcmpr::lz::decode+0x1124>
+    0.00 :   b18e8:  ldr     x8, [sp, #448]
+    0.00 :   b18ec:  str     x8, [sp, #360]
+    0.00 :   b18f0:  add     x8, sp, #0x1b0
+    0.00 :   b18f4:  add     x0, sp, #0x1a0
+    0.00 :   b18f8:  add     x1, x26, #0x10
+    0.00 :   b18fc:  mov     x2, xzr
+    0.00 :   b1900:  bl      2e8c0 <btrcmpr::ans::get_context>
+    0.00 :   b1904:  ldp     x9, x8, [sp, #432]
+    0.00 :   b1908:  str     x8, [sp, #392]
+    0.00 :   b190c:  mov     x8, #0x8000000000000001         // #-9223372036854775807
+    0.00 :   b1910:  str     x9, [sp, #352]
+    0.00 :   b1914:  cmp     x9, x8
+    0.00 :   b1918:  b.ne    b192c <btrcmpr::lz::decode+0x1fc>  // b.any
+    0.00 :   b191c:  ldr     x26, [sp, #400]
+    0.00 :   b1920:  ldr     x27, [sp, #384]
+    0.00 :   b1924:  ldur    x24, [x29, #-8]
+    0.00 :   b1928:  b       b2834 <btrcmpr::lz::decode+0x1104>
+    0.00 :   b192c:  str     x25, [sp, #344]
+    0.00 :   b1930:  ldr     x8, [sp, #360]
+    0.00 :   b1934:  cmp     x8, #0x10
+    0.00 :   b1938:  b.cc    b25f8 <btrcmpr::lz::decode+0xec8>  // b.lo, b.ul, b.last
+    0.00 :   b193c:  ldr     x8, [sp, #448]
+    0.00 :   b1940:  cmp     x8, #0x10
+    0.00 :   b1944:  b.cc    b25f8 <btrcmpr::lz::decode+0xec8>  // b.lo, b.ul, b.last
+    0.00 :   b1948:  str     x8, [sp, #328]
+    0.00 :   b194c:  add     x25, sp, #0x1b0
+    0.00 :   b1950:  add     x0, sp, #0x1b0
+    0.00 :   b1954:  mov     w1, wzr
+    0.00 :   b1958:  mov     w2, #0x500                      // #1280
+    0.00 :   b195c:  bl      a350 <memset@plt>
+    0.00 :   b1960:  stp     x19, x26, [x29, #-48]
+    0.00 :   b1964:  mov     w8, #0x40                       // #64
+    0.00 :   b1968:  stur    x8, [x29, #-32]
+    0.00 :   b196c:  str     x21, [sp, #1776]
+    0.00 :   b1970:  str     x26, [sp, #1784]
+    0.00 :   b1974:  str     x8, [sp, #1792]
+    0.00 :   b1978:  add     x8, sp, #0x6b0
+    0.00 :   b197c:  sub     x0, x29, #0x30
+    0.00 :   b1980:  add     x1, sp, #0x6f0
+    0.00 :   b1984:  bl      84c00 <<core::iter::adapters::zip::Zip<A,B> as core::iter::adapters::zip::ZipImpl<A,B>>::new>
+    0.00 :   b1988:  ldr     x2, [sp, #1760]
+    0.00 :   b198c:  ldr     x3, [sp, #1768]
+    0.00 :   b1990:  cmp     x2, x3
+    0.00 :   b1994:  mov     x1, x24
+    0.00 :   b1998:  b.cs    b2610 <btrcmpr::lz::decode+0xee0>  // b.hs, b.nlast
+    0.00 :   b199c:  mov     x5, xzr
+    0.00 :   b19a0:  mov     x4, xzr
+    0.00 :   b19a4:  mov     x26, xzr
+    0.00 :   b19a8:  mov     x17, xzr
+    0.00 :   b19ac:  ldr     x6, [sp, #1712]
+    0.00 :   b19b0:  ldr     x7, [sp, #1720]
+    0.00 :   b19b4:  sub     x8, x28, #0x400, lsl #12
+    0.00 :   b19b8:  add     x24, x25, #0x300
+    0.00 :   b19bc:  add     x30, x25, #0x400
+    0.00 :   b19c0:  ldr     x11, [sp, #1728]
+    0.00 :   b19c4:  ldr     x12, [sp, #1736]
+    0.00 :   b19c8:  add     x9, x25, #0x100
+    0.00 :   b19cc:  str     x9, [sp, #264]
+    0.00 :   b19d0:  add     x9, x25, #0x200
+    0.00 :   b19d4:  str     x9, [sp, #192]
+    0.00 :   b19d8:  add     x13, sp, #0x6f0
+    0.00 :   b19dc:  adrp    x9, 10e000 <anon.6f943da94ea31a7b266e77deca9bdc87.0.llvm.18425229819368837974+0x126>
+    0.00 :   b19e0:  ldr     x14, [sp, #1744]
+    0.00 :   b19e4:  ldr     x15, [sp, #1752]
+    0.00 :   b19e8:  mov     w10, #0x14                      // #20
+    0.00 :   b19ec:  str     w10, [sp, #296]
+    0.00 :   b19f0:  adrp    x10, 10e000 <anon.6f943da94ea31a7b266e77deca9bdc87.0.llvm.18425229819368837974+0x126>
+    0.00 :   b19f4:  movi    v19.2d, #0x0
+    0.00 :   b19f8:  sub     x16, x8, #0x1
+    0.00 :   b19fc:  add     x8, x13, #0xc
+    0.00 :   b1a00:  str     x8, [sp, #288]
+    0.00 :   b1a04:  ldr     d0, [x9, #144]
+    0.00 :   b1a08:  mul     x8, x2, x15
+    0.00 :   b1a0c:  add     x25, x12, x8
+    0.00 :   b1a10:  sub     x9, x14, x8
+    0.00 :   b1a14:  ldr     d8, [x10, #152]
+    0.00 :   b1a18:  movi    v20.16b, #0xf
+    0.00 :   b1a1c:  adrp    x8, 14d000 <anon.47f35297d5cefb655c6a3c2d27dd7a1f.69.llvm.6840153844542959849+0x100>
+    0.00 :   b1a20:  add     x10, x8, #0x80
+    0.00 :   b1a24:  mov     w8, #0x43                       // #67
+    0.00 :   b1a28:  str     x8, [sp, #160]
+    0.00 :   b1a2c:  movi    v21.16b, #0x14
+    0.00 :   b1a30:  movi    v22.16b, #0x4
+    0.00 :   b1a34:  mvni    v23.4s, #0x13
+    0.00 :   b1a38:  movi    v24.4s, #0x13
+    0.00 :   b1a3c:  adrp    x8, 14d000 <anon.47f35297d5cefb655c6a3c2d27dd7a1f.69.llvm.6840153844542959849+0x100>
+    0.00 :   b1a40:  add     x8, x8, #0x308
+    0.00 :   b1a44:  stp     x8, x10, [sp, #168]
+    0.00 :   b1a48:  movi    v25.16b, #0x53
+    0.00 :   b1a4c:  movi    v26.16b, #0xd3
+    0.00 :   b1a50:  movi    v27.16b, #0x1
+    0.00 :   b1a54:  movi    v28.2d, #0xffffffffffffffff
+    0.00 :   b1a58:  movi    v29.16b, #0x54
+    0.00 :   b1a5c:  movi    v30.16b, #0xd4
+    0.00 :   b1a60:  msub    x10, x2, x11, x7
+    0.00 :   b1a64:  adrp    x8, 14d000 <anon.47f35297d5cefb655c6a3c2d27dd7a1f.69.llvm.6840153844542959849+0x100>
+    0.00 :   b1a68:  add     x8, x8, #0x410
+    0.00 :   b1a6c:  str     x8, [sp, #184]
+    0.00 :   b1a70:  str     x23, [sp, #376]
+    0.00 :   b1a74:  ldr     x18, [sp, #360]
+    0.00 :   b1a78:  ldr     x0, [sp, #328]
+    0.00 :   b1a7c:  stp     x12, x11, [sp, #224]
+    0.00 :   b1a80:  stp     x15, x14, [sp, #208]
+    0.00 :   b1a84:  str     x16, [sp, #200]
+    0.00 :   b1a88:  str     x26, [sp, #272]
+    0.00 :   b1a8c:  cmp     x11, x10
+    0.00 :   b1a90:  csel    x8, x11, x10, cc        // cc = lo, ul, last
+    0.00 :   b1a94:  stp     x8, x10, [sp, #240]
+    0.00 :   b1a98:  cmp     x15, x9
+    0.00 :   b1a9c:  str     x9, [sp, #256]
+    0.00 :   b1aa0:  csel    x9, x15, x9, cc // cc = lo, ul, last
+    0.00 :   b1aa4:  mul     x8, x2, x11
+    0.00 :   b1aa8:  sub     x10, x7, x8
+    0.00 :   b1aac:  cmp     x11, x10
+    0.00 :   b1ab0:  csel    x10, x11, x10, cc       // cc = lo, ul, last
+    0.00 :   b1ab4:  stp     x10, x17, [sp, #304]
+    0.00 :   b1ab8:  add     x8, x6, x8
+    0.00 :   b1abc:  str     x8, [sp, #320]
+    0.00 :   b1ac0:  mul     x8, x2, x15
+    0.00 :   b1ac4:  sub     x10, x14, x8
+    0.00 :   b1ac8:  cmp     x15, x10
+    0.00 :   b1acc:  csel    x10, x15, x10, cc       // cc = lo, ul, last
+    0.00 :   b1ad0:  add     x8, x12, x8
+    0.00 :   b1ad4:  cmp     x16, #0x100, lsl #12
+    0.00 :   b1ad8:  ldr     x16, [sp, #344]
+    0.00 :   b1adc:  ldr     x17, [sp, #408]
+    0.00 :   b1ae0:  b.cs    b1b2c <btrcmpr::lz::decode+0x3fc>  // b.hs, b.nlast
+    0.00 :   b1ae4:  ldp     x26, x11, [sp, #312]
+    0.00 :   b1ae8:  add     x11, x11, #0x100
+    0.00 :   b1aec:  add     x12, x8, #0x100
+    0.00 :   b1af0:  add     x13, x17, x5
+    0.00 :   b1af4:  add     x13, x13, #0x100
+    0.00 :   b1af8:  ldr     x14, [sp, #392]
+    0.00 :   b1afc:  add     x14, x14, x4
+    0.00 :   b1b00:  add     x14, x14, #0x80
+    0.00 :   b1b04:  ldr     x15, [sp, #376]
+    0.00 :   b1b08:  add     x15, x15, #0x40
+    0.00 :   b1b0c:  add     x16, x16, x26
+    0.00 :   b1b10:  add     x16, x16, #0x200
+    0.00 :   b1b14:  prfm    pldl1keep, [x11]
+    0.00 :   b1b18:  prfm    pldl1keep, [x12]
+    0.00 :   b1b1c:  prfm    pldl1keep, [x13]
+    0.00 :   b1b20:  prfm    pldl1keep, [x14]
+    0.00 :   b1b24:  prfm    pldl1keep, [x15]
+    0.00 :   b1b28:  prfm    pldl1keep, [x16]
+    0.00 :   b1b2c:  ldr     x11, [sp, #288]
+    0.00 :   b1b30:  stp     q19, q19, [x11, #224]
+    0.00 :   b1b34:  stp     q19, q19, [x11, #192]
+    0.00 :   b1b38:  stp     q19, q19, [x11, #160]
+    0.00 :   b1b3c:  stp     q19, q19, [x11, #128]
+    0.00 :   b1b40:  stp     q19, q19, [x11, #96]
+    0.00 :   b1b44:  stp     q19, q19, [x11, #64]
+    0.00 :   b1b48:  stp     q19, q19, [x11, #32]
+    0.00 :   b1b4c:  str     d0, [sp, #1776]
+    0.00 :   b1b50:  ldr     w12, [sp, #296]
+    0.00 :   b1b54:  str     w12, [sp, #1784]
+    0.00 :   b1b58:  cmp     x10, #0x10
+    0.00 :   b1b5c:  stp     q19, q19, [x11]
+    0.00 :   b1b60:  b.cs    b1b70 <btrcmpr::lz::decode+0x440>  // b.hs, b.nlast
+    0.00 :   b1b64:  mov     x26, xzr
+    0.00 :   b1b68:  mov     w11, #0x3                       // #3
+    0.00 :   b1b6c:  b       b1c60 <btrcmpr::lz::decode+0x530>
+    0.00 :   b1b70:  mov     x11, xzr
+    0.00 :   b1b74:  add     x12, sp, #0x6f0
+    0.00 :   b1b78:  add     x12, x12, #0xc
+    0.00 :   b1b7c:  add     x13, x5, #0x10
+    0.00 :   b1b80:  cmp     x13, x18
+    0.00 :   b1b84:  b.hi    b1c48 <btrcmpr::lz::decode+0x518>  // b.pmore
+    0.00 :   b1b88:  add     x13, x4, #0x10
+    0.00 :   b1b8c:  cmp     x13, x0
+    0.00 :   b1b90:  b.hi    b1c48 <btrcmpr::lz::decode+0x518>  // b.pmore
+    0.00 :   b1b94:  ldr     q0, [x25, x11]
+    0.00 :   b1b98:  cmhi    v1.16b, v0.16b, v25.16b
+    0.00 :   b1b9c:  and     v2.16b, v1.16b, v27.16b
+    0.00 :   b1ba0:  ext     v2.16b, v19.16b, v2.16b, #15
+    0.00 :   b1ba4:  sub     v2.16b, v2.16b, v1.16b
+    0.00 :   b1ba8:  ext     v3.16b, v19.16b, v2.16b, #14
+    0.00 :   b1bac:  add     v2.16b, v3.16b, v2.16b
+    0.00 :   b1bb0:  ext     v3.16b, v19.16b, v2.16b, #12
+    0.00 :   b1bb4:  add     v2.16b, v3.16b, v2.16b
+    0.00 :   b1bb8:  ext     v3.16b, v19.16b, v2.16b, #8
+    0.00 :   b1bbc:  add     v2.16b, v3.16b, v2.16b
+    0.00 :   b1bc0:  cmhi    v3.16b, v0.16b, v26.16b
+    0.00 :   b1bc4:  and     v4.16b, v3.16b, v27.16b
+    0.00 :   b1bc8:  ext     v4.16b, v19.16b, v4.16b, #15
+    0.00 :   b1bcc:  sub     v4.16b, v4.16b, v3.16b
+    0.00 :   b1bd0:  ext     v5.16b, v19.16b, v4.16b, #14
+    0.00 :   b1bd4:  add     v4.16b, v5.16b, v4.16b
+    0.00 :   b1bd8:  ext     v5.16b, v19.16b, v4.16b, #12
+    0.00 :   b1bdc:  add     v4.16b, v5.16b, v4.16b
+    0.00 :   b1be0:  ext     v5.16b, v19.16b, v4.16b, #8
+    0.00 :   b1be4:  add     v4.16b, v5.16b, v4.16b
+    0.00 :   b1be8:  ldr     q5, [x17, x5]
+    0.00 :   b1bec:  add     v6.16b, v2.16b, v28.16b
+    0.00 :   b1bf0:  tbl     v5.16b, {v5.16b}, v6.16b
+    0.00 :   b1bf4:  ldr     x13, [sp, #392]
+    0.00 :   b1bf8:  ldr     q6, [x13, x4]
+    0.00 :   b1bfc:  add     v7.16b, v4.16b, v28.16b
+    0.00 :   b1c00:  tbl     v6.16b, {v6.16b}, v7.16b
+    0.00 :   b1c04:  mov     v16.16b, v1.16b
+    0.00 :   b1c08:  bsl     v16.16b, v5.16b, v0.16b
+    0.00 :   b1c0c:  uqsub   v1.16b, v0.16b, v29.16b
+    0.00 :   b1c10:  mov     v17.16b, v3.16b
+    0.00 :   b1c14:  bsl     v17.16b, v6.16b, v1.16b
+    0.00 :   b1c18:  uqsub   v18.16b, v0.16b, v30.16b
+    0.00 :   b1c1c:  st4     {v16.16b-v19.16b}, [x12], #64
+    0.00 :   b1c20:  umov    w13, v2.b[15]
+    0.00 :   b1c24:  umov    w14, v4.b[15]
+    0.00 :   b1c28:  add     x5, x5, w13, uxtb
+    0.00 :   b1c2c:  add     x4, x4, w14, uxtb
+    0.00 :   b1c30:  add     x26, x11, #0x10
+    0.00 :   b1c34:  add     x11, x11, #0x20
+    0.00 :   b1c38:  cmp     x11, x10
+    0.00 :   b1c3c:  mov     x11, x26
+    0.00 :   b1c40:  b.ls    b1b7c <btrcmpr::lz::decode+0x44c>  // b.plast
+    0.00 :   b1c44:  b       b1c4c <btrcmpr::lz::decode+0x51c>
+    0.00 :   b1c48:  mov     x26, x11
+    0.00 :   b1c4c:  cmp     x26, x10
+    0.00 :   b1c50:  b.hi    b28bc <btrcmpr::lz::decode+0x118c>  // b.pmore
+    0.00 :   b1c54:  orr     x11, x26, #0x3
+    0.00 :   b1c58:  cmp     x26, #0x43
+    0.00 :   b1c5c:  b.hi    b28c8 <btrcmpr::lz::decode+0x1198>  // b.pmore
+    0.00 :   b1c60:  sub     x10, x10, x26
+    0.00 :   b1c64:  mov     w12, #0x43                      // #67
+    0.00 :   b1c68:  sub     x12, x12, x11
+    0.00 :   b1c6c:  cmp     x12, x10
+    0.00 :   b1c70:  csel    x10, x12, x10, cc       // cc = lo, ul, last
+    0.00 :   b1c74:  str     x25, [sp, #336]
+    0.00 :   b1c78:  cbz     x10, b1d08 <btrcmpr::lz::decode+0x5d8>
+    0.00 :   b1c7c:  add     x10, sp, #0x6f0
+    0.00 :   b1c80:  add     x10, x10, x11, lsl #2
+    0.00 :   b1c84:  sub     x9, x9, x26
+    0.00 :   b1c88:  cmp     x9, x12
+    0.00 :   b1c8c:  csel    x9, x9, x12, cc // cc = lo, ul, last
+    0.00 :   b1c90:  neg     x9, x9
+    0.00 :   b1c94:  b       b1cb8 <btrcmpr::lz::decode+0x588>
+    0.00 :   b1c98:  orr     w11, w12, w11, lsl #8
+    0.00 :   b1c9c:  mov     w12, #0xffffac00                // #-21504
+    0.00 :   b1ca0:  add     w11, w11, w12
+    0.00 :   b1ca4:  ldr     x25, [sp, #336]
+    0.00 :   b1ca8:  adds    x9, x9, #0x1
+    0.00 :   b1cac:  add     x26, x26, #0x1
+    0.00 :   b1cb0:  str     w11, [x10], #4
+    0.00 :   b1cb4:  b.cs    b1d08 <btrcmpr::lz::decode+0x5d8>  // b.hs, b.nlast
+    0.00 :   b1cb8:  ldrb    w11, [x25, x26]
+    0.00 :   b1cbc:  cmp     w11, #0x54
+    0.00 :   b1cc0:  b.cc    b1ca8 <btrcmpr::lz::decode+0x578>  // b.lo, b.ul, b.last
+    0.00 :   b1cc4:  cmp     x5, x18
+    0.00 :   b1cc8:  b.cs    b26dc <btrcmpr::lz::decode+0xfac>  // b.hs, b.nlast
+    0.00 :   b1ccc:  ldr     x12, [sp, #408]
+    0.00 :   b1cd0:  ldrb    w12, [x12, x5]
+    0.00 :   b1cd4:  add     x5, x5, #0x1
+    0.00 :   b1cd8:  cmp     w11, #0xd4
+    0.00 :   b1cdc:  b.cc    b1c98 <btrcmpr::lz::decode+0x568>  // b.lo, b.ul, b.last
+    0.00 :   b1ce0:  cmp     x4, x0
+    0.00 :   b1ce4:  b.cs    b26dc <btrcmpr::lz::decode+0xfac>  // b.hs, b.nlast
+    0.00 :   b1ce8:  ldr     x13, [sp, #392]
+    0.00 :   b1cec:  ldrb    w13, [x13, x4]
+    0.00 :   b1cf0:  add     x4, x4, #0x1
+    0.00 :   b1cf4:  lsl     w13, w13, #8
+    0.00 :   b1cf8:  orr     w11, w13, w11, lsl #16
+    0.00 :   b1cfc:  orr     w11, w11, w12
+    0.00 :   b1d00:  sub     w11, w11, #0xd40, lsl #12
+    0.00 :   b1d04:  b       b1ca4 <btrcmpr::lz::decode+0x574>
+    0.00 :   b1d08:  mov     x25, xzr
+    0.00 :   b1d0c:  add     x2, x2, #0x1
+    0.00 :   b1d10:  add     x9, sp, #0x1b0
+    0.00 :   b1d14:  add     x10, sp, #0x6f0
+    0.00 :   b1d18:  add     x10, x10, #0xc
+    0.00 :   b1d1c:  ldr     x11, [sp, #312]
+    0.00 :   b1d20:  str     x11, [sp, #280]
+    0.00 :   b1d24:  ldr     x26, [sp, #272]
+    0.00 :   b1d28:  add     x11, x25, #0x10
+    0.00 :   b1d2c:  ldr     x12, [sp, #304]
+    0.00 :   b1d30:  cmp     x11, x12
+    0.00 :   b1d34:  b.hi    b207c <btrcmpr::lz::decode+0x94c>  // b.pmore
+    0.00 :   b1d38:  ldr     x12, [sp, #320]
+    0.00 :   b1d3c:  ldr     q0, [x12, x25]
+    0.00 :   b1d40:  ldr     q1, [x8, x25]
+    0.00 :   b1d44:  cmhi    v1.16b, v21.16b, v1.16b
+    0.00 :   b1d48:  shrn    v1.8b, v1.8h, #4
+    0.00 :   b1d4c:  fmov    x12, d1
+    0.00 :   b1d50:  ands    x12, x12, #0x1111111111111111
+    0.00 :   b1d54:  add     x16, sp, #0x6f0
+    0.00 :   b1d58:  b.eq    b1dc8 <btrcmpr::lz::decode+0x698>  // b.none
+    0.00 :   b1d5c:  orr     x13, x25, #0x3
+    0.00 :   b1d60:  b       b1d74 <btrcmpr::lz::decode+0x644>
+    0.00 :   b1d64:  sub     x15, x12, #0x1
+    0.00 :   b1d68:  and     x12, x15, x12
+    0.00 :   b1d6c:  str     w14, [x16, x0, lsl #2]
+    0.00 :   b1d70:  cbz     x12, b1dc8 <btrcmpr::lz::decode+0x698>
+    0.00 :   b1d74:  rbit    x14, x12
+    0.00 :   b1d78:  clz     x14, x14
+    0.00 :   b1d7c:  add     x0, x13, x14, lsr #2
+    0.00 :   b1d80:  cmp     x0, #0x43
+    0.00 :   b1d84:  b.cs    b2994 <btrcmpr::lz::decode+0x1264>  // b.hs, b.nlast
+    0.00 :   b1d88:  ldr     w14, [x16, x0, lsl #2]
+    0.00 :   b1d8c:  cmp     w14, #0x3
+    0.00 :   b1d90:  b.cs    b1dac <btrcmpr::lz::decode+0x67c>  // b.hs, b.nlast
+    0.00 :   b1d94:  mvn     w14, w14
+    0.00 :   b1d98:  add     x14, x0, w14, sxtw
+    0.00 :   b1d9c:  cmp     x14, #0x43
+    0.00 :   b1da0:  b.cs    b2984 <btrcmpr::lz::decode+0x1254>  // b.hs, b.nlast
+    0.00 :   b1da4:  ldr     w14, [x16, x14, lsl #2]
+    0.00 :   b1da8:  b       b1d64 <btrcmpr::lz::decode+0x634>
+    0.00 :   b1dac:  sub     x15, x0, #0x1
+    0.00 :   b1db0:  cmp     x15, #0x43
+    0.00 :   b1db4:  b.cs    b2974 <btrcmpr::lz::decode+0x1244>  // b.hs, b.nlast
+    0.00 :   b1db8:  ldr     w15, [x16, x15, lsl #2]
+    0.00 :   b1dbc:  add     w14, w14, w15
+    0.00 :   b1dc0:  sub     w14, w14, #0xb
+    0.00 :   b1dc4:  b       b1d64 <btrcmpr::lz::decode+0x634>
+    0.00 :   b1dc8:  ushr    v1.16b, v0.16b, #4
+    0.00 :   b1dcc:  add     x12, x24, x25, lsl #2
+    0.00 :   b1dd0:  uxtl    v2.8h, v1.8b
+    0.00 :   b1dd4:  uxtl    v3.4s, v2.4h
+    0.00 :   b1dd8:  uxtl2   v2.4s, v2.8h
+    0.00 :   b1ddc:  stp     q3, q2, [x12]
+    0.00 :   b1de0:  and     v0.16b, v0.16b, v20.16b
+    0.00 :   b1de4:  umax    v2.16b, v1.16b, v0.16b
+    0.00 :   b1de8:  uxtl2   v1.8h, v1.16b
+    0.00 :   b1dec:  uxtl    v3.4s, v1.4h
+    0.00 :   b1df0:  uxtl2   v1.4s, v1.8h
+    0.00 :   b1df4:  stp     q3, q1, [x12, #32]
+    0.00 :   b1df8:  add     v0.16b, v0.16b, v22.16b
+    0.00 :   b1dfc:  cmeq    v1.16b, v2.16b, v20.16b
+    0.00 :   b1e00:  add     x12, x30, x25, lsl #2
+    0.00 :   b1e04:  uxtl    v2.8h, v0.8b
+    0.00 :   b1e08:  uxtl2   v0.8h, v0.16b
+    0.00 :   b1e0c:  uxtl    v3.4s, v2.4h
+    0.00 :   b1e10:  uxtl2   v2.4s, v2.8h
+    0.00 :   b1e14:  uxtl    v4.4s, v0.4h
+    0.00 :   b1e18:  uxtl2   v0.4s, v0.8h
+    0.00 :   b1e1c:  stp     q3, q2, [x12]
+    0.00 :   b1e20:  stp     q4, q0, [x12, #32]
+    0.00 :   b1e24:  shrn    v0.8b, v1.8h, #4
+    0.00 :   b1e28:  fmov    x12, d0
+    0.00 :   b1e2c:  ands    x12, x12, #0x1111111111111111
+    0.00 :   b1e30:  b.ne    b1e5c <btrcmpr::lz::decode+0x72c>  // b.any
+    0.00 :   b1e34:  dup     v1.4s, w26
+    0.00 :   b1e38:  cmn     x25, #0x10
+    0.00 :   b1e3c:  ldr     x12, [sp, #280]
+    0.00 :   b1e40:  dup     v0.4s, w12
+    0.00 :   b1e44:  b.ne    b1fbc <btrcmpr::lz::decode+0x88c>  // b.any
+    0.00 :   b1e48:  mov     w12, wzr
+    0.00 :   b1e4c:  b       b2054 <btrcmpr::lz::decode+0x924>
+    0.00 :   b1e50:  sub     x13, x12, #0x1
+    0.00 :   b1e54:  and     x12, x13, x12
+    0.00 :   b1e58:  cbz     x12, b1e34 <btrcmpr::lz::decode+0x704>
+    0.00 :   b1e5c:  rbit    x13, x12
+    0.00 :   b1e60:  clz     x13, x13
+    0.00 :   b1e64:  orr     x13, x25, x13, lsr #2
+    0.00 :   b1e68:  ldr     w14, [x24, x13, lsl #2]
+    0.00 :   b1e6c:  cmp     w14, #0xf
+    0.00 :   b1e70:  b.ne    b1ea0 <btrcmpr::lz::decode+0x770>  // b.any
+    0.00 :   b1e74:  cbz     x1, b27d0 <btrcmpr::lz::decode+0x10a0>
+    0.00 :   b1e78:  ldr     x14, [sp, #376]
+    0.00 :   b1e7c:  ldrb    w15, [x14], #1
+    0.00 :   b1e80:  str     x14, [sp, #376]
+    0.00 :   b1e84:  sub     x1, x1, #0x1
+    0.00 :   b1e88:  and     x14, x15, #0x7f
+    0.00 :   b1e8c:  tbnz    w15, #7, b1edc <btrcmpr::lz::decode+0x7ac>
+    0.00 :   b1e90:  cmp     x28, x14
+    0.00 :   b1e94:  b.cc    b26dc <btrcmpr::lz::decode+0xfac>  // b.lo, b.ul, b.last
+    0.00 :   b1e98:  add     w14, w14, #0xf
+    0.00 :   b1e9c:  str     w14, [x24, x13, lsl #2]
+    0.00 :   b1ea0:  ldr     w14, [x30, x13, lsl #2]
+    0.00 :   b1ea4:  cmp     w14, #0x13
+    0.00 :   b1ea8:  b.ne    b1e50 <btrcmpr::lz::decode+0x720>  // b.any
+    0.00 :   b1eac:  cbz     x1, b27e8 <btrcmpr::lz::decode+0x10b8>
+    0.00 :   b1eb0:  ldr     x14, [sp, #376]
+    0.00 :   b1eb4:  ldrb    w15, [x14], #1
+    0.00 :   b1eb8:  str     x14, [sp, #376]
+    0.00 :   b1ebc:  sub     x1, x1, #0x1
+    0.00 :   b1ec0:  and     x14, x15, #0x7f
+    0.00 :   b1ec4:  tbnz    w15, #7, b1f4c <btrcmpr::lz::decode+0x81c>
+    0.00 :   b1ec8:  cmp     x28, x14
+    0.00 :   b1ecc:  b.cc    b26dc <btrcmpr::lz::decode+0xfac>  // b.lo, b.ul, b.last
+    0.00 :   b1ed0:  add     w14, w14, #0x13
+    0.00 :   b1ed4:  str     w14, [x30, x13, lsl #2]
+    0.00 :   b1ed8:  b       b1e50 <btrcmpr::lz::decode+0x720>
+    0.00 :   b1edc:  mov     w16, wzr
+    0.00 :   b1ee0:  mov     w15, #0x1                       // #1
+    0.00 :   b1ee4:  tbnz    w16, #0, b26dc <btrcmpr::lz::decode+0xfac>
+    0.00 :   b1ee8:  cmp     w15, #0x15
+    0.00 :   b1eec:  b.gt    b26dc <btrcmpr::lz::decode+0xfac>
+    0.00 :   b1ef0:  add     w17, w15, #0x6
+    0.00 :   b1ef4:  cmp     w17, #0x15
+    0.00 :   b1ef8:  cset    w16, gt
+    0.00 :   b1efc:  csinv   w16, w16, wzr, ge       // ge = tcont
+    0.00 :   b1f00:  ands    w16, w16, #0xff
+    0.00 :   b1f04:  b.eq    b1f1c <btrcmpr::lz::decode+0x7ec>  // b.none
+    0.00 :   b1f08:  cmp     w16, #0xff
+    0.00 :   b1f0c:  b.ne    b26dc <btrcmpr::lz::decode+0xfac>  // b.any
+    0.00 :   b1f10:  mov     w16, wzr
+    0.00 :   b1f14:  add     w15, w15, #0x7
+    0.00 :   b1f18:  b       b1f24 <btrcmpr::lz::decode+0x7f4>
+    0.00 :   b1f1c:  mov     w16, #0x1                       // #1
+    0.00 :   b1f20:  mov     w15, w17
+    0.00 :   b1f24:  cbz     x1, b2710 <btrcmpr::lz::decode+0xfe0>
+    0.00 :   b1f28:  ldr     x0, [sp, #376]
+    0.00 :   b1f2c:  ldrb    w18, [x0], #1
+    0.00 :   b1f30:  str     x0, [sp, #376]
+    0.00 :   b1f34:  sub     x1, x1, #0x1
+    0.00 :   b1f38:  and     x0, x18, #0x7f
+    0.00 :   b1f3c:  lsl     x17, x0, x17
+    0.00 :   b1f40:  orr     x14, x17, x14
+    0.00 :   b1f44:  tbnz    w18, #7, b1ee4 <btrcmpr::lz::decode+0x7b4>
+    0.00 :   b1f48:  b       b1e90 <btrcmpr::lz::decode+0x760>
+    0.00 :   b1f4c:  mov     w16, wzr
+    0.00 :   b1f50:  mov     w15, #0x1                       // #1
+    0.00 :   b1f54:  tbnz    w16, #0, b26dc <btrcmpr::lz::decode+0xfac>
+    0.00 :   b1f58:  cmp     w15, #0x15
+    0.00 :   b1f5c:  b.gt    b26dc <btrcmpr::lz::decode+0xfac>
+    0.00 :   b1f60:  add     w17, w15, #0x6
+    0.00 :   b1f64:  cmp     w17, #0x15
+    0.00 :   b1f68:  cset    w16, gt
+    0.00 :   b1f6c:  csinv   w16, w16, wzr, ge       // ge = tcont
+    0.00 :   b1f70:  ands    w16, w16, #0xff
+    0.00 :   b1f74:  b.eq    b1f8c <btrcmpr::lz::decode+0x85c>  // b.none
+    0.00 :   b1f78:  cmp     w16, #0xff
+    0.00 :   b1f7c:  b.ne    b26dc <btrcmpr::lz::decode+0xfac>  // b.any
+    0.00 :   b1f80:  mov     w16, wzr
+    0.00 :   b1f84:  add     w15, w15, #0x7
+    0.00 :   b1f88:  b       b1f94 <btrcmpr::lz::decode+0x864>
+    0.00 :   b1f8c:  mov     w16, #0x1                       // #1
+    0.00 :   b1f90:  mov     w15, w17
+    0.00 :   b1f94:  cbz     x1, b2728 <btrcmpr::lz::decode+0xff8>
+    0.00 :   b1f98:  ldr     x0, [sp, #376]
+    0.00 :   b1f9c:  ldrb    w18, [x0], #1
+    0.00 :   b1fa0:  str     x0, [sp, #376]
+    0.00 :   b1fa4:  sub     x1, x1, #0x1
+    0.00 :   b1fa8:  and     x0, x18, #0x7f
+    0.00 :   b1fac:  lsl     x17, x0, x17
+    0.00 :   b1fb0:  orr     x14, x17, x14
+    0.00 :   b1fb4:  tbnz    w18, #7, b1f54 <btrcmpr::lz::decode+0x824>
+    0.00 :   b1fb8:  b       b1ec8 <btrcmpr::lz::decode+0x798>
+    0.00 :   b1fbc:  subs    x12, x11, x25
+    0.00 :   b1fc0:  csel    x12, xzr, x12, cc       // cc = lo, ul, last
+    0.00 :   b1fc4:  lsr     x12, x12, #2
+    0.00 :   b1fc8:  movi    v2.2d, #0x0
+    0.00 :   b1fcc:  mov     x13, x9
+    0.00 :   b1fd0:  mov     x14, x10
+    0.00 :   b1fd4:  ldr     q3, [x13, #768]
+    0.00 :   b1fd8:  ldr     q4, [x13, #1024]
+  100.00 :   b1fdc:  add     v5.4s, v4.4s, v3.4s
+    0.00 :   b1fe0:  ext     v6.16b, v19.16b, v5.16b, #12
+    0.00 :   b1fe4:  add     v5.4s, v6.4s, v5.4s
+    0.00 :   b1fe8:  ext     v6.16b, v19.16b, v3.16b, #12
+    0.00 :   b1fec:  ext     v7.16b, v19.16b, v5.16b, #8
+    0.00 :   b1ff0:  add     v1.4s, v5.4s, v1.4s
+    0.00 :   b1ff4:  ldr     q5, [x14], #16
+    0.00 :   b1ff8:  add     v6.4s, v6.4s, v3.4s
+    0.00 :   b1ffc:  add     v1.4s, v1.4s, v7.4s
+    0.00 :   b2000:  ext     v7.16b, v19.16b, v6.16b, #8
+    0.00 :   b2004:  add     v0.4s, v6.4s, v0.4s
+    0.00 :   b2008:  sub     v4.4s, v1.4s, v4.4s
+    0.00 :   b200c:  add     v6.4s, v5.4s, v23.4s
+    0.00 :   b2010:  add     v0.4s, v0.4s, v7.4s
+    0.00 :   b2014:  sub     v5.4s, v4.4s, v5.4s
+    0.00 :   b2018:  subs    x12, x12, #0x1
+    0.00 :   b201c:  sub     v3.4s, v0.4s, v3.4s
+    0.00 :   b2020:  str     q3, [x13, #512]
+    0.00 :   b2024:  str     q4, [x13, #256]
+    0.00 :   b2028:  dup     v0.4s, v0.s[3]
+    0.00 :   b202c:  dup     v1.4s, v1.s[3]
+    0.00 :   b2030:  add     v3.4s, v5.4s, v24.4s
+    0.00 :   b2034:  str     q3, [x13], #16
+    0.00 :   b2038:  cmhs    v3.4s, v6.4s, v4.4s
+    0.00 :   b203c:  orr     v2.16b, v3.16b, v2.16b
+    0.00 :   b2040:  b.ne    b1fd4 <btrcmpr::lz::decode+0x8a4>  // b.any
+    0.00 :   b2044:  umaxv   s2, v2.4s
+    0.00 :   b2048:  fmov    w12, s2
+    0.00 :   b204c:  cmp     w12, #0x0
+    0.00 :   b2050:  cset    w12, ne // ne = any
+    0.00 :   b2054:  tbnz    w12, #0, b26dc <btrcmpr::lz::decode+0xfac>
+    0.00 :   b2058:  fmov    w26, s1
+    0.00 :   b205c:  fmov    w12, s0
+    0.00 :   b2060:  str     x12, [sp, #280]
+    0.00 :   b2064:  add     x10, x10, #0x40
+    0.00 :   b2068:  add     x9, x9, #0x40
+    0.00 :   b206c:  cmp     x28, x26
+    0.00 :   b2070:  mov     x25, x11
+    0.00 :   b2074:  b.cs    b1d28 <btrcmpr::lz::decode+0x5f8>  // b.hs, b.nlast
+    0.00 :   b2078:  b       b26dc <btrcmpr::lz::decode+0xfac>
+    0.00 :   b207c:  add     x8, sp, #0x10
+    0.00 :   b2080:  st1     {v16.2d-v19.2d}, [x8]
+    0.00 :   b2084:  stp     x24, x30, [sp, #128]
+    0.00 :   b2088:  stp     x7, x6, [sp, #80]
+    0.00 :   b208c:  stp     x5, x4, [sp, #96]
+    0.00 :   b2090:  stp     x3, x2, [sp, #112]
+    0.00 :   b2094:  str     x1, [sp, #152]
+    0.00 :   b2098:  ldr     x8, [sp, #304]
+    0.00 :   b209c:  cmp     x25, x8
+    0.00 :   b20a0:  b.cs    b2294 <btrcmpr::lz::decode+0xb64>  // b.hs, b.nlast
+    0.00 :   b20a4:  add     x0, x25, #0x3
+    0.00 :   b20a8:  cmp     x25, #0x40
+    0.00 :   b20ac:  b.cs    b29b8 <btrcmpr::lz::decode+0x1288>  // b.hs, b.nlast
+    0.00 :   b20b0:  add     x9, sp, #0x6f0
+    0.00 :   b20b4:  ldr     w10, [x9, x0, lsl #2]
+    0.00 :   b20b8:  cmp     w10, #0x13
+    0.00 :   b20bc:  b.hi    b20f4 <btrcmpr::lz::decode+0x9c4>  // b.pmore
+    0.00 :   b20c0:  mov     x11, x10
+    0.00 :   b20c4:  cmp     w10, #0x2
+    0.00 :   b20c8:  b.hi    b20e0 <btrcmpr::lz::decode+0x9b0>  // b.pmore
+    0.00 :   b20cc:  sub     x8, x25, x11
+    0.00 :   b20d0:  add     x9, sp, #0x6f0
+    0.00 :   b20d4:  add     x8, x9, x8, lsl #2
+    0.00 :   b20d8:  ldr     w10, [x8, #8]
+    0.00 :   b20dc:  b       b20f4 <btrcmpr::lz::decode+0x9c4>
+    0.00 :   b20e0:  add     x9, sp, #0x6f0
+    0.00 :   b20e4:  add     x8, x9, x25, lsl #2
+    0.00 :   b20e8:  ldr     w8, [x8, #8]
+    0.00 :   b20ec:  add     w8, w11, w8
+    0.00 :   b20f0:  sub     w10, w8, #0xb
+    0.00 :   b20f4:  ldr     x8, [sp, #320]
+    0.00 :   b20f8:  ldrb    w8, [x8, x25]
+    0.00 :   b20fc:  stp     x10, x8, [sp]
+    0.00 :   b2100:  str     w10, [x9, x0, lsl #2]
+    0.00 :   b2104:  lsr     x8, x8, #4
+    0.00 :   b2108:  str     x8, [sp, #144]
+    0.00 :   b210c:  cmp     w8, #0xf
+    0.00 :   b2110:  b.ne    b2198 <btrcmpr::lz::decode+0xa68>  // b.any
+    0.00 :   b2114:  str     xzr, [sp, #296]
+    0.00 :   b2118:  mov     w8, #0x6                        // #6
+    0.00 :   b211c:  stur    x8, [x29, #-48]
+    0.00 :   b2120:  stur    d8, [x29, #-40]
+    0.00 :   b2124:  sturb   wzr, [x29, #-32]
+    0.00 :   b2128:  mov     w8, #0x1                        // #1
+    0.00 :   b212c:  sturb   w8, [x29, #-28]
+    0.00 :   b2130:  ldr     x24, [sp, #376]
+    0.00 :   b2134:  ldurb   w8, [x29, #-28]
+    0.00 :   b2138:  ldur    x9, [x29, #-48]
+    0.00 :   b213c:  cmp     w8, #0x0
+    0.00 :   b2140:  csel    x1, xzr, x9, ne // ne = any
+    0.00 :   b2144:  sturb   wzr, [x29, #-28]
+    0.00 :   b2148:  sub     x8, x29, #0x30
+    0.00 :   b214c:  add     x0, x8, #0x8
+    0.00 :   b2150:  bl      8fb10 <core::iter::range::<impl core::iter::traits::iterator::Iterator for core::ops::range::RangeInclusive<A>>::nth>
+    0.00 :   b2154:  cmp     w0, #0x1
+    0.00 :   b2158:  b.ne    b26dc <btrcmpr::lz::decode+0xfac>  // b.any
+    0.00 :   b215c:  ldr     x9, [sp, #152]
+    0.00 :   b2160:  cbz     x9, b288c <btrcmpr::lz::decode+0x115c>
+    0.00 :   b2164:  ldrb    w8, [x24], #1
+    0.00 :   b2168:  sub     x9, x9, #0x1
+    0.00 :   b216c:  str     x9, [sp, #152]
+    0.00 :   b2170:  and     x9, x8, #0x7f
+    0.00 :   b2174:  lsl     x9, x9, x1
+    0.00 :   b2178:  ldr     x10, [sp, #296]
+    0.00 :   b217c:  orr     x10, x9, x10
+    0.00 :   b2180:  str     x10, [sp, #296]
+    0.00 :   b2184:  tbnz    w8, #7, b2134 <btrcmpr::lz::decode+0xa04>
+    0.00 :   b2188:  str     x24, [sp, #376]
+    0.00 :   b218c:  ldr     x8, [sp, #296]
+    0.00 :   b2190:  add     x8, x8, #0xf
+    0.00 :   b2194:  str     x8, [sp, #144]
+    0.00 :   b2198:  ldr     x8, [sp, #8]
+    0.00 :   b219c:  and     x8, x8, #0xf
+    0.00 :   b21a0:  add     x8, x8, #0x4
+    0.00 :   b21a4:  cmp     w8, #0x13
+    0.00 :   b21a8:  b.ne    b222c <btrcmpr::lz::decode+0xafc>  // b.any
+    0.00 :   b21ac:  str     xzr, [sp, #296]
+    0.00 :   b21b0:  mov     w8, #0x6                        // #6
+    0.00 :   b21b4:  stur    x8, [x29, #-48]
+    0.00 :   b21b8:  stur    d8, [x29, #-40]
+    0.00 :   b21bc:  sturb   wzr, [x29, #-32]
+    0.00 :   b21c0:  mov     w8, #0x1                        // #1
+    0.00 :   b21c4:  sturb   w8, [x29, #-28]
+    0.00 :   b21c8:  ldr     x24, [sp, #376]
+    0.00 :   b21cc:  ldurb   w8, [x29, #-28]
+    0.00 :   b21d0:  ldur    x9, [x29, #-48]
+    0.00 :   b21d4:  cmp     w8, #0x0
+    0.00 :   b21d8:  csel    x1, xzr, x9, ne // ne = any
+    0.00 :   b21dc:  sturb   wzr, [x29, #-28]
+    0.00 :   b21e0:  sub     x8, x29, #0x30
+    0.00 :   b21e4:  add     x0, x8, #0x8
+    0.00 :   b21e8:  bl      8fb10 <core::iter::range::<impl core::iter::traits::iterator::Iterator for core::ops::range::RangeInclusive<A>>::nth>
+    0.00 :   b21ec:  cmp     w0, #0x1
+    0.00 :   b21f0:  b.ne    b26dc <btrcmpr::lz::decode+0xfac>  // b.any
+    0.00 :   b21f4:  ldr     x9, [sp, #152]
+    0.00 :   b21f8:  cbz     x9, b28a4 <btrcmpr::lz::decode+0x1174>
+    0.00 :   b21fc:  ldrb    w8, [x24], #1
+    0.00 :   b2200:  sub     x9, x9, #0x1
+    0.00 :   b2204:  str     x9, [sp, #152]
+    0.00 :   b2208:  and     x9, x8, #0x7f
+    0.00 :   b220c:  lsl     x9, x9, x1
+    0.00 :   b2210:  ldr     x10, [sp, #296]
+    0.00 :   b2214:  orr     x10, x9, x10
+    0.00 :   b2218:  str     x10, [sp, #296]
+    0.00 :   b221c:  tbnz    w8, #7, b21cc <btrcmpr::lz::decode+0xa9c>
+    0.00 :   b2220:  str     x24, [sp, #376]
+    0.00 :   b2224:  ldr     x8, [sp, #296]
+    0.00 :   b2228:  add     x8, x8, #0x13
+    0.00 :   b222c:  ldr     x9, [sp]
+    0.00 :   b2230:  subs    w10, w9, #0x13
+    0.00 :   b2234:  ldp     x11, x12, [sp, #128]
+    0.00 :   b2238:  b.eq    b26dc <btrcmpr::lz::decode+0xfac>  // b.none
+    0.00 :   b223c:  ldr     x9, [sp, #144]
+    0.00 :   b2240:  add     x9, x9, x26
+    0.00 :   b2244:  cmp     x9, w10, uxtw
+    0.00 :   b2248:  b.cc    b26dc <btrcmpr::lz::decode+0xfac>  // b.lo, b.ul, b.last
+    0.00 :   b224c:  ldr     x13, [sp, #144]
+    0.00 :   b2250:  str     w13, [x11, x25, lsl #2]
+    0.00 :   b2254:  str     w8, [x12, x25, lsl #2]
+    0.00 :   b2258:  sub     w10, w9, w10
+    0.00 :   b225c:  add     x11, sp, #0x1b0
+    0.00 :   b2260:  str     w10, [x11, x25, lsl #2]
+    0.00 :   b2264:  ldr     x10, [sp, #264]
+    0.00 :   b2268:  str     w9, [x10, x25, lsl #2]
+    0.00 :   b226c:  ldr     x10, [sp, #192]
+    0.00 :   b2270:  ldr     x11, [sp, #280]
+    0.00 :   b2274:  str     w11, [x10, x25, lsl #2]
+    0.00 :   b2278:  add     x25, x25, #0x1
+    0.00 :   b227c:  add     x11, x13, x11
+    0.00 :   b2280:  str     x11, [sp, #280]
+    0.00 :   b2284:  add     x26, x8, x9
+    0.00 :   b2288:  ldr     x8, [sp, #304]
+    0.00 :   b228c:  cmp     x25, x8
+    0.00 :   b2290:  b.ne    b20a4 <btrcmpr::lz::decode+0x974>  // b.any
+    0.00 :   b2294:  ldr     x8, [sp, #304]
+    0.00 :   b2298:  cmp     x8, #0x41
+    0.00 :   b229c:  b.cs    b2958 <btrcmpr::lz::decode+0x1228>  // b.hs, b.nlast
+    0.00 :   b22a0:  cmp     x26, x28
+    0.00 :   b22a4:  b.hi    b26dc <btrcmpr::lz::decode+0xfac>  // b.pmore
+    0.00 :   b22a8:  ldr     x8, [sp, #368]
+    0.00 :   b22ac:  ldr     x9, [sp, #280]
+    0.00 :   b22b0:  cmp     x9, x8
+    0.00 :   b22b4:  b.hi    b26dc <btrcmpr::lz::decode+0xfac>  // b.pmore
+    0.00 :   b22b8:  add     x8, sp, #0x6f0
+    0.00 :   b22bc:  ldr     x9, [sp, #304]
+    0.00 :   b22c0:  add     x8, x8, x9, lsl #2
+    0.00 :   b22c4:  ldr     w9, [x8, #8]
+    0.00 :   b22c8:  str     w9, [sp, #296]
+    0.00 :   b22cc:  ldr     d0, [x8]
+    0.00 :   b22d0:  str     d0, [sp, #8]
+    0.00 :   b22d4:  ldr     x8, [sp, #280]
+    0.00 :   b22d8:  add     x8, x8, #0x10
+    0.00 :   b22dc:  ldr     x9, [sp, #368]
+    0.00 :   b22e0:  cmp     x8, x9
+    0.00 :   b22e4:  b.hi    b244c <btrcmpr::lz::decode+0xd1c>  // b.pmore
+    0.00 :   b22e8:  add     x8, x26, #0x10
+    0.00 :   b22ec:  cmp     x8, x28
+    0.00 :   b22f0:  b.hi    b244c <btrcmpr::lz::decode+0xd1c>  // b.pmore
+    0.00 :   b22f4:  cmp     x28, #0x200, lsl #12
+    0.00 :   b22f8:  ldp     x24, x30, [sp, #128]
+    0.00 :   b22fc:  ldr     x11, [sp, #240]
+    0.00 :   b2300:  b.ls    b2310 <btrcmpr::lz::decode+0xbe0>  // b.plast
+    0.00 :   b2304:  ldr     x8, [sp, #264]
+    0.00 :   b2308:  ldr     x9, [sp, #304]
+    0.00 :   b230c:  cbnz    x9, b2338 <btrcmpr::lz::decode+0xc08>
+    0.00 :   b2310:  ldr     x8, [sp, #304]
+    0.00 :   b2314:  cbz     x8, b2574 <btrcmpr::lz::decode+0xe44>
+    0.00 :   b2318:  mov     x25, xzr
+    0.00 :   b231c:  ldr     x8, [sp, #304]
+    0.00 :   b2320:  add     x12, x24, x8, lsl #2
+    0.00 :   b2324:  str     x12, [sp, #312]
+    0.00 :   b2328:  b       b2388 <btrcmpr::lz::decode+0xc58>
+    0.00 :   b232c:  add     x8, x8, #0x4
+    0.00 :   b2330:  subs    x11, x11, #0x1
+    0.00 :   b2334:  b.eq    b2318 <btrcmpr::lz::decode+0xbe8>  // b.none
+    0.00 :   b2338:  ldur    w9, [x8, #-256]
+    0.00 :   b233c:  ldr     w10, [x8]
+    0.00 :   b2340:  sub     w10, w10, w9
+    0.00 :   b2344:  cmp     w10, #0x100
+    0.00 :   b2348:  b.cc    b232c <btrcmpr::lz::decode+0xbfc>  // b.lo, b.ul, b.last
+    0.00 :   b234c:  add     x9, x27, x9
+    0.00 :   b2350:  prfm    pldl1keep, [x9]
+    0.00 :   b2354:  b       b232c <btrcmpr::lz::decode+0xbfc>
+    0.00 :   b2358:  ldr     q0, [x9]
+    0.00 :   b235c:  ldr     q1, [x27, x11]
+    0.00 :   b2360:  adrp    x9, 10f000 <anon.322992d471a60381412721a9deb4ac4d.11.llvm.8414083488130068899+0x145>
+    0.00 :   b2364:  add     x9, x9, #0xe98
+    0.00 :   b2368:  ldr     q2, [x9, x8, lsl #4]
+    0.00 :   b236c:  sub     x8, x0, x8
+    0.00 :   b2370:  tbl     v0.16b, {v0.16b-v1.16b}, v2.16b
+    0.00 :   b2374:  str     q0, [x8]
+    0.00 :   b2378:  add     x25, x25, #0x4
+    0.00 :   b237c:  add     x8, x13, #0x204
+    0.00 :   b2380:  cmp     x8, x12
+    0.00 :   b2384:  b.eq    b2574 <btrcmpr::lz::decode+0xe44>  // b.none
+    0.00 :   b2388:  cmp     x25, #0x100
+    0.00 :   b238c:  b.eq    b29a0 <btrcmpr::lz::decode+0x1270>  // b.none
+    0.00 :   b2390:  add     x9, x24, x25
+    0.00 :   b2394:  ldr     w8, [x9]
+    0.00 :   b2398:  ldr     w2, [x9, #256]
+    0.00 :   b239c:  sub     x13, x9, #0x200
+    0.00 :   b23a0:  ldr     w10, [x13]
+    0.00 :   b23a4:  add     x0, x27, x10
+    0.00 :   b23a8:  ldur    w9, [x9, #-256]
+    0.00 :   b23ac:  ldr     x11, [sp, #344]
+    0.00 :   b23b0:  add     x9, x11, x9
+    0.00 :   b23b4:  ldur    w11, [x13, #-256]
+    0.00 :   b23b8:  sub     w1, w10, w11
+    0.00 :   b23bc:  add     x10, x2, x8
+    0.00 :   b23c0:  cmp     x10, #0x10
+    0.00 :   b23c4:  ccmp    x10, x1, #0x2, ls       // ls = plast
+    0.00 :   b23c8:  b.ls    b2358 <btrcmpr::lz::decode+0xc28>  // b.plast
+    0.00 :   b23cc:  cbz     w8, b241c <btrcmpr::lz::decode+0xcec>
+    0.00 :   b23d0:  ldr     q0, [x9]
+    0.00 :   b23d4:  sub     x10, x0, x8
+    0.00 :   b23d8:  str     q0, [x10]
+    0.00 :   b23dc:  cmp     w8, #0x11
+    0.00 :   b23e0:  b.cc    b241c <btrcmpr::lz::decode+0xcec>  // b.lo, b.ul, b.last
+    0.00 :   b23e4:  str     x2, [sp, #272]
+    0.00 :   b23e8:  sub     x2, x8, #0x10
+    0.00 :   b23ec:  str     x0, [sp, #304]
+    0.00 :   b23f0:  add     x0, x9, #0x10
+    0.00 :   b23f4:  str     x1, [sp, #144]
+    0.00 :   b23f8:  add     x1, x10, #0x10
+    0.00 :   b23fc:  str     x13, [sp, #320]
+    0.00 :   b2400:  str     x11, [sp, #240]
+    0.00 :   b2404:  bl      aebf0 <btrcmpr::lz::long_literals>
+    0.00 :   b2408:  ldp     x30, x1, [sp, #136]
+    0.00 :   b240c:  ldr     x11, [sp, #240]
+    0.00 :   b2410:  ldr     x2, [sp, #272]
+    0.00 :   b2414:  ldp     x0, x12, [sp, #304]
+    0.00 :   b2418:  ldr     x13, [sp, #320]
+    0.00 :   b241c:  cmp     w2, #0x10
+    0.00 :   b2420:  b.hi    b2438 <btrcmpr::lz::decode+0xd08>  // b.pmore
+    0.00 :   b2424:  cmp     w1, w2
+    0.00 :   b2428:  b.cc    b2438 <btrcmpr::lz::decode+0xd08>  // b.lo, b.ul, b.last
+    0.00 :   b242c:  ldr     q0, [x27, x11]
+    0.00 :   b2430:  str     q0, [x0]
+    0.00 :   b2434:  b       b2378 <btrcmpr::lz::decode+0xc48>
+    0.00 :   b2438:  str     x13, [sp, #320]
+    0.00 :   b243c:  bl      92ce0 <btrcmpr::lz::long_match>
+    0.00 :   b2440:  ldp     x12, x13, [sp, #312]
+    0.00 :   b2444:  ldr     x30, [sp, #136]
+    0.00 :   b2448:  b       b2378 <btrcmpr::lz::decode+0xc48>
+    0.00 :   b244c:  ldp     x24, x30, [sp, #128]
+    0.00 :   b2450:  ldr     x8, [sp, #304]
+    0.00 :   b2454:  ldr     x0, [sp, #272]
+    0.00 :   b2458:  cbz     x8, b2574 <btrcmpr::lz::decode+0xe44>
+    0.00 :   b245c:  mov     x11, xzr
+    0.00 :   b2460:  b       b248c <btrcmpr::lz::decode+0xd5c>
+    0.00 :   b2464:  ldp     x30, x11, [sp, #136]
+    0.00 :   b2468:  add     x11, x11, #0x1
+    0.00 :   b246c:  ldr     x8, [sp, #320]
+    0.00 :   b2470:  add     x0, x8, x9
+    0.00 :   b2474:  ldr     x8, [sp, #304]
+    0.00 :   b2478:  cmp     x11, x8
+    0.00 :   b247c:  ldr     x8, [sp, #272]
+    0.00 :   b2480:  str     x8, [sp, #312]
+    0.00 :   b2484:  ldr     x24, [sp, #128]
+    0.00 :   b2488:  b.eq    b2574 <btrcmpr::lz::decode+0xe44>  // b.none
+    0.00 :   b248c:  ldr     w2, [x24, x11, lsl #2]
+    0.00 :   b2490:  adds    x12, x0, x2
+    0.00 :   b2494:  str     x12, [sp, #320]
+    0.00 :   b2498:  b.cs    b2944 <btrcmpr::lz::decode+0x1214>  // b.hs, b.nlast
+    0.00 :   b249c:  cmp     x12, x28
+    0.00 :   b24a0:  ldr     x10, [sp, #344]
+    0.00 :   b24a4:  b.hi    b2944 <btrcmpr::lz::decode+0x1214>  // b.pmore
+    0.00 :   b24a8:  ldr     x8, [sp, #312]
+    0.00 :   b24ac:  adds    x9, x8, x2
+    0.00 :   b24b0:  b.cs    b291c <btrcmpr::lz::decode+0x11ec>  // b.hs, b.nlast
+    0.00 :   b24b4:  ldr     x8, [sp, #368]
+    0.00 :   b24b8:  str     x9, [sp, #272]
+    0.00 :   b24bc:  cmp     x9, x8
+    0.00 :   b24c0:  b.hi    b2928 <btrcmpr::lz::decode+0x11f8>  // b.pmore
+    0.00 :   b24c4:  ldr     w25, [x30, x11, lsl #2]
+    0.00 :   b24c8:  ldr     x8, [sp, #264]
+    0.00 :   b24cc:  ldr     w8, [x8, x11, lsl #2]
+    0.00 :   b24d0:  add     x9, sp, #0x1b0
+    0.00 :   b24d4:  str     x11, [sp, #144]
+    0.00 :   b24d8:  ldr     w9, [x9, x11, lsl #2]
+    0.00 :   b24dc:  sub     w24, w8, w9
+    0.00 :   b24e0:  add     x0, x27, x0
+    0.00 :   b24e4:  ldr     x8, [sp, #312]
+    0.00 :   b24e8:  add     x1, x10, x8
+    0.00 :   b24ec:  bl      9f30 <memcpy@plt>
+    0.00 :   b24f0:  cmp     x25, x24
+    0.00 :   b24f4:  str     x25, [sp, #312]
+    0.00 :   b24f8:  csel    x25, x25, x24, cc       // cc = lo, ul, last
+    0.00 :   b24fc:  ldr     x4, [sp, #320]
+    0.00 :   b2500:  sub     x8, x4, x24
+    0.00 :   b2504:  str     x24, [sp, #240]
+    0.00 :   b2508:  sub     x2, x4, x24
+    0.00 :   b250c:  add     x3, x8, x25
+    0.00 :   b2510:  mov     x0, x27
+    0.00 :   b2514:  mov     x1, x28
+    0.00 :   b2518:  adrp    x5, 14d000 <anon.47f35297d5cefb655c6a3c2d27dd7a1f.69.llvm.6840153844542959849+0x100>
+    0.00 :   b251c:  add     x5, x5, #0x38
+    0.00 :   b2520:  bl      4ca50 <core::slice::<impl [T]>::copy_within>
+    0.00 :   b2524:  ldr     x9, [sp, #312]
+    0.00 :   b2528:  ldr     x8, [sp, #240]
+    0.00 :   b252c:  cmp     w8, w9
+    0.00 :   b2530:  b.cs    b2464 <btrcmpr::lz::decode+0xd34>  // b.hs, b.nlast
+    0.00 :   b2534:  sub     x8, x9, x25
+    0.00 :   b2538:  cmp     x8, x25
+    0.00 :   b253c:  csel    x24, x8, x25, cc        // cc = lo, ul, last
+    0.00 :   b2540:  ldr     x2, [sp, #320]
+    0.00 :   b2544:  add     x3, x24, x2
+    0.00 :   b2548:  add     x4, x25, x2
+    0.00 :   b254c:  mov     x0, x27
+    0.00 :   b2550:  mov     x1, x28
+    0.00 :   b2554:  adrp    x5, 14d000 <anon.47f35297d5cefb655c6a3c2d27dd7a1f.69.llvm.6840153844542959849+0x100>
+    0.00 :   b2558:  add     x5, x5, #0x50
+    0.00 :   b255c:  bl      4ca50 <core::slice::<impl [T]>::copy_within>
+    0.00 :   b2560:  add     x25, x24, x25
+    0.00 :   b2564:  ldr     x9, [sp, #312]
+    0.00 :   b2568:  cmp     x25, x9
+    0.00 :   b256c:  b.cc    b2534 <btrcmpr::lz::decode+0xe04>  // b.lo, b.ul, b.last
+    0.00 :   b2570:  b       b2464 <btrcmpr::lz::decode+0xd34>
+    0.00 :   b2574:  ldp     x15, x14, [sp, #208]
+    0.00 :   b2578:  ldp     x0, x25, [sp, #328]
+    0.00 :   b257c:  add     x25, x25, x15
+    0.00 :   b2580:  ldp     x10, x9, [sp, #248]
+    0.00 :   b2584:  sub     x9, x9, x15
+    0.00 :   b2588:  ldp     x12, x11, [sp, #224]
+    0.00 :   b258c:  sub     x10, x10, x11
+    0.00 :   b2590:  ldp     x3, x2, [sp, #112]
+    0.00 :   b2594:  cmp     x2, x3
+    0.00 :   b2598:  ldr     d0, [sp, #8]
+    0.00 :   b259c:  ldr     x1, [sp, #152]
+    0.00 :   b25a0:  ldr     x18, [sp, #360]
+    0.00 :   b25a4:  ldp     x5, x4, [sp, #96]
+    0.00 :   b25a8:  ldp     x7, x6, [sp, #80]
+    0.00 :   b25ac:  add     x8, sp, #0x10
+    0.00 :   b25b0:  ld1     {v16.2d-v19.2d}, [x8]
+    0.00 :   b25b4:  ldr     x16, [sp, #200]
+    0.00 :   b25b8:  movi    v20.16b, #0xf
+    0.00 :   b25bc:  movi    v21.16b, #0x14
+    0.00 :   b25c0:  movi    v22.16b, #0x4
+    0.00 :   b25c4:  mvni    v23.4s, #0x13
+    0.00 :   b25c8:  movi    v24.4s, #0x13
+    0.00 :   b25cc:  movi    v25.16b, #0x53
+    0.00 :   b25d0:  movi    v26.16b, #0xd3
+    0.00 :   b25d4:  movi    v27.16b, #0x1
+    0.00 :   b25d8:  movi    v28.2d, #0xffffffffffffffff
+    0.00 :   b25dc:  movi    v29.16b, #0x54
+    0.00 :   b25e0:  movi    v30.16b, #0xd4
+    0.00 :   b25e4:  ldr     x17, [sp, #280]
+    0.00 :   b25e8:  b.ne    b1a88 <btrcmpr::lz::decode+0x358>  // b.any
+    0.00 :   b25ec:  add     x9, x5, #0x10
+    0.00 :   b25f0:  add     x8, x4, #0x10
+    0.00 :   b25f4:  b       b2628 <btrcmpr::lz::decode+0xef8>
+    0.00 :   b25f8:  adrp    x1, 10f000 <anon.322992d471a60381412721a9deb4ac4d.11.llvm.8414083488130068899+0x145>
+    0.00 :   b25fc:  add     x1, x1, #0x976
+    0.00 :   b2600:  mov     w0, #0x15                       // #21
+    0.00 :   b2604:  mov     w2, #0x18                       // #24
+    0.00 :   b2608:  bl      d41d0 <<std::io::error::Error>::new::<&str>>
+    0.00 :   b260c:  b       b26f0 <btrcmpr::lz::decode+0xfc0>
+    0.00 :   b2610:  mov     x17, xzr
+    0.00 :   b2614:  mov     x26, xzr
+    0.00 :   b2618:  mov     w8, #0x10                       // #16
+    0.00 :   b261c:  mov     w9, #0x10                       // #16
+    0.00 :   b2620:  ldr     x18, [sp, #360]
+    0.00 :   b2624:  ldr     x0, [sp, #328]
+    0.00 :   b2628:  cbnz    x1, b26c4 <btrcmpr::lz::decode+0xf94>
+    0.00 :   b262c:  ldr     x10, [sp, #424]
+    0.00 :   b2630:  cbnz    x10, b26c4 <btrcmpr::lz::decode+0xf94>
+    0.00 :   b2634:  cmp     x9, x18
+    0.00 :   b2638:  b.ne    b26c4 <btrcmpr::lz::decode+0xf94>  // b.any
+    0.00 :   b263c:  cmp     x8, x0
+    0.00 :   b2640:  b.ne    b26c4 <btrcmpr::lz::decode+0xf94>  // b.any
+    0.00 :   b2644:  ldr     x8, [sp, #368]
+    0.00 :   b2648:  sub     x2, x8, x17
+    0.00 :   b264c:  sub     x8, x28, x26
+    0.00 :   b2650:  cmp     x2, x8
+    0.00 :   b2654:  b.ne    b26c4 <btrcmpr::lz::decode+0xf94>  // b.any
+    0.00 :   b2658:  cmp     x28, x26
+    0.00 :   b265c:  b.cc    b28fc <btrcmpr::lz::decode+0x11cc>  // b.lo, b.ul, b.last
+    0.00 :   b2660:  ldr     x28, [sp, #368]
+    0.00 :   b2664:  cmp     x28, x17
+    0.00 :   b2668:  ldr     x25, [sp, #344]
+    0.00 :   b266c:  ldur    x24, [x29, #-8]
+    0.00 :   b2670:  b.cc    b290c <btrcmpr::lz::decode+0x11dc>  // b.lo, b.ul, b.last
+    0.00 :   b2674:  add     x0, x27, x26
+    0.00 :   b2678:  add     x1, x25, x17
+    0.00 :   b267c:  bl      9f30 <memcpy@plt>
+    0.00 :   b2680:  ldr     x1, [sp, #352]
+    0.00 :   b2684:  tst     x1, #0x7fffffffffffffff
+    0.00 :   b2688:  b.ne    b2740 <btrcmpr::lz::decode+0x1010>  // b.any
+    0.00 :   b268c:  ldr     x1, [sp, #384]
+    0.00 :   b2690:  tst     x1, #0x7fffffffffffffff
+    0.00 :   b2694:  ldr     x26, [sp, #400]
+    0.00 :   b2698:  b.ne    b275c <btrcmpr::lz::decode+0x102c>  // b.any
+    0.00 :   b269c:  tst     x26, #0x7fffffffffffffff
+    0.00 :   b26a0:  b.ne    b2770 <btrcmpr::lz::decode+0x1040>  // b.any
+    0.00 :   b26a4:  tst     x24, #0x7fffffffffffffff
+    0.00 :   b26a8:  b.ne    b2788 <btrcmpr::lz::decode+0x1058>  // b.any
+    0.00 :   b26ac:  tst     x22, #0x7fffffffffffffff
+    0.00 :   b26b0:  b.ne    b27a0 <btrcmpr::lz::decode+0x1070>  // b.any
+    0.00 :   b26b4:  tst     x20, #0x7fffffffffffffff
+    0.00 :   b26b8:  b.ne    b27b8 <btrcmpr::lz::decode+0x1088>  // b.any
+    0.00 :   b26bc:  mov     x19, xzr
+    0.00 :   b26c0:  b       b184c <btrcmpr::lz::decode+0x11c>
+    0.00 :   b26c4:  adrp    x1, 10f000 <anon.322992d471a60381412721a9deb4ac4d.11.llvm.8414083488130068899+0x145>
+    0.00 :   b26c8:  add     x1, x1, #0x976
+    0.00 :   b26cc:  mov     w0, #0x15                       // #21
+    0.00 :   b26d0:  mov     w2, #0x18                       // #24
+    0.00 :   b26d4:  bl      d41d0 <<std::io::error::Error>::new::<&str>>
+    0.00 :   b26d8:  b       b26f0 <btrcmpr::lz::decode+0xfc0>
+    0.00 :   b26dc:  adrp    x1, 10f000 <anon.322992d471a60381412721a9deb4ac4d.11.llvm.8414083488130068899+0x145>
+    0.00 :   b26e0:  add     x1, x1, #0x976
+    0.00 :   b26e4:  mov     w0, #0x15                       // #21
+    0.00 :   b26e8:  mov     w2, #0x18                       // #24
+    0.00 :   b26ec:  bl      d41d0 <<std::io::error::Error>::new::<&str>>
+    0.00 :   b26f0:  ldr     x26, [sp, #400]
+    0.00 :   b26f4:  ldr     x27, [sp, #384]
+    0.00 :   b26f8:  ldr     x1, [sp, #352]
+    0.00 :   b26fc:  ldur    x24, [x29, #-8]
+    0.00 :   b2700:  tst     x1, #0x7fffffffffffffff
+    0.00 :   b2704:  b.ne    b2814 <btrcmpr::lz::decode+0x10e4>  // b.any
+    0.00 :   b2708:  str     x0, [sp, #392]
+    0.00 :   b270c:  b       b2830 <btrcmpr::lz::decode+0x1100>
+    0.00 :   b2710:  adrp    x1, 10f000 <anon.322992d471a60381412721a9deb4ac4d.11.llvm.8414083488130068899+0x145>
+    0.00 :   b2714:  add     x1, x1, #0x976
+    0.00 :   b2718:  mov     w0, #0x15                       // #21
+    0.00 :   b271c:  mov     w2, #0x18                       // #24
+    0.00 :   b2720:  bl      d41d0 <<std::io::error::Error>::new::<&str>>
+    0.00 :   b2724:  b       b26f0 <btrcmpr::lz::decode+0xfc0>
+    0.00 :   b2728:  adrp    x1, 10f000 <anon.322992d471a60381412721a9deb4ac4d.11.llvm.8414083488130068899+0x145>
+    0.00 :   b272c:  add     x1, x1, #0x976
+    0.00 :   b2730:  mov     w0, #0x15                       // #21
+    0.00 :   b2734:  mov     w2, #0x18                       // #24
+    0.00 :   b2738:  bl      d41d0 <<std::io::error::Error>::new::<&str>>
+    0.00 :   b273c:  b       b26f0 <btrcmpr::lz::decode+0xfc0>
+    0.00 :   b2740:  ldr     x0, [sp, #392]
+    0.00 :   b2744:  mov     w2, #0x1                        // #1
+    0.00 :   b2748:  bl      1ecb0 <__rustc::__rust_dealloc>
+    0.00 :   b274c:  ldr     x1, [sp, #384]
+    0.00 :   b2750:  tst     x1, #0x7fffffffffffffff
+    0.00 :   b2754:  ldr     x26, [sp, #400]
+    0.00 :   b2758:  b.eq    b269c <btrcmpr::lz::decode+0xf6c>  // b.none
+    0.00 :   b275c:  ldr     x0, [sp, #408]
+    0.00 :   b2760:  mov     w2, #0x1                        // #1
+    0.00 :   b2764:  bl      1ecb0 <__rustc::__rust_dealloc>
+    0.00 :   b2768:  tst     x26, #0x7fffffffffffffff
+    0.00 :   b276c:  b.eq    b26a4 <btrcmpr::lz::decode+0xf74>  // b.none
+    0.00 :   b2770:  mov     x0, x25
+    0.00 :   b2774:  mov     x1, x26
+    0.00 :   b2778:  mov     w2, #0x1                        // #1
+    0.00 :   b277c:  bl      1ecb0 <__rustc::__rust_dealloc>
+    0.00 :   b2780:  tst     x24, #0x7fffffffffffffff
+    0.00 :   b2784:  b.eq    b26ac <btrcmpr::lz::decode+0xf7c>  // b.none
+    0.00 :   b2788:  mov     x0, x23
+    0.00 :   b278c:  mov     x1, x24
+    0.00 :   b2790:  mov     w2, #0x1                        // #1
+    0.00 :   b2794:  bl      1ecb0 <__rustc::__rust_dealloc>
+    0.00 :   b2798:  tst     x22, #0x7fffffffffffffff
+    0.00 :   b279c:  b.eq    b26b4 <btrcmpr::lz::decode+0xf84>  // b.none
+    0.00 :   b27a0:  mov     x0, x21
+    0.00 :   b27a4:  mov     x1, x22
+    0.00 :   b27a8:  mov     w2, #0x1                        // #1
+    0.00 :   b27ac:  bl      1ecb0 <__rustc::__rust_dealloc>
+    0.00 :   b27b0:  tst     x20, #0x7fffffffffffffff
+    0.00 :   b27b4:  b.eq    b26bc <btrcmpr::lz::decode+0xf8c>  // b.none
+    0.00 :   b27b8:  mov     x0, x19
+    0.00 :   b27bc:  mov     x1, x20
+    0.00 :   b27c0:  mov     w2, #0x1                        // #1
+    0.00 :   b27c4:  bl      1ecb0 <__rustc::__rust_dealloc>
+    0.00 :   b27c8:  mov     x19, xzr
+    0.00 :   b27cc:  b       b184c <btrcmpr::lz::decode+0x11c>
+    0.00 :   b27d0:  adrp    x1, 10f000 <anon.322992d471a60381412721a9deb4ac4d.11.llvm.8414083488130068899+0x145>
+    0.00 :   b27d4:  add     x1, x1, #0x976
+    0.00 :   b27d8:  mov     w0, #0x15                       // #21
+    0.00 :   b27dc:  mov     w2, #0x18                       // #24
+    0.00 :   b27e0:  bl      d41d0 <<std::io::error::Error>::new::<&str>>
+    0.00 :   b27e4:  b       b26f0 <btrcmpr::lz::decode+0xfc0>
+    0.00 :   b27e8:  adrp    x1, 10f000 <anon.322992d471a60381412721a9deb4ac4d.11.llvm.8414083488130068899+0x145>
+    0.00 :   b27ec:  add     x1, x1, #0x976
+    0.00 :   b27f0:  mov     w0, #0x15                       // #21
+    0.00 :   b27f4:  mov     w2, #0x18                       // #24
+    0.00 :   b27f8:  bl      d41d0 <<std::io::error::Error>::new::<&str>>
+    0.00 :   b27fc:  ldur    x24, [x29, #-8]
+    0.00 :   b2800:  ldr     x26, [sp, #400]
+    0.00 :   b2804:  ldr     x27, [sp, #384]
+    0.00 :   b2808:  ldr     x1, [sp, #352]
+    0.00 :   b280c:  tst     x1, #0x7fffffffffffffff
+    0.00 :   b2810:  b.eq    b2708 <btrcmpr::lz::decode+0xfd8>  // b.none
+    0.00 :   b2814:  mov     x25, x24
+    0.00 :   b2818:  mov     x24, x0
+    0.00 :   b281c:  ldr     x0, [sp, #392]
+    0.00 :   b2820:  mov     w2, #0x1                        // #1
+    0.00 :   b2824:  bl      1ecb0 <__rustc::__rust_dealloc>
+    0.00 :   b2828:  str     x24, [sp, #392]
+    0.00 :   b282c:  mov     x24, x25
+    0.00 :   b2830:  ldr     x25, [sp, #344]
+    0.00 :   b2834:  tst     x27, #0x7fffffffffffffff
+    0.00 :   b2838:  b.eq    b284c <btrcmpr::lz::decode+0x111c>  // b.none
+    0.00 :   b283c:  ldr     x0, [sp, #408]
+    0.00 :   b2840:  mov     x1, x27
+    0.00 :   b2844:  mov     w2, #0x1                        // #1
+    0.00 :   b2848:  bl      1ecb0 <__rustc::__rust_dealloc>
+    0.00 :   b284c:  ldr     x8, [sp, #392]
+    0.00 :   b2850:  str     x8, [sp, #408]
+    0.00 :   b2854:  tst     x26, #0x7fffffffffffffff
+    0.00 :   b2858:  b.eq    b286c <btrcmpr::lz::decode+0x113c>  // b.none
+    0.00 :   b285c:  mov     x0, x25
+    0.00 :   b2860:  mov     x1, x26
+    0.00 :   b2864:  mov     w2, #0x1                        // #1
+    0.00 :   b2868:  bl      1ecb0 <__rustc::__rust_dealloc>
+    0.00 :   b286c:  ldr     x25, [sp, #408]
+    0.00 :   b2870:  tst     x24, #0x7fffffffffffffff
+    0.00 :   b2874:  b.eq    b1820 <btrcmpr::lz::decode+0xf0>  // b.none
+    0.00 :   b2878:  mov     x0, x23
+    0.00 :   b287c:  mov     x1, x24
+    0.00 :   b2880:  mov     w2, #0x1                        // #1
+    0.00 :   b2884:  bl      1ecb0 <__rustc::__rust_dealloc>
+    0.00 :   b2888:  b       b1820 <btrcmpr::lz::decode+0xf0>
+    0.00 :   b288c:  adrp    x1, 10f000 <anon.322992d471a60381412721a9deb4ac4d.11.llvm.8414083488130068899+0x145>
+    0.00 :   b2890:  add     x1, x1, #0x976
+    0.00 :   b2894:  mov     w0, #0x15                       // #21
+    0.00 :   b2898:  mov     w2, #0x18                       // #24
+    0.00 :   b289c:  bl      d41d0 <<std::io::error::Error>::new::<&str>>
+    0.00 :   b28a0:  b       b27fc <btrcmpr::lz::decode+0x10cc>
+    0.00 :   b28a4:  adrp    x1, 10f000 <anon.322992d471a60381412721a9deb4ac4d.11.llvm.8414083488130068899+0x145>
+    0.00 :   b28a8:  add     x1, x1, #0x976
+    0.00 :   b28ac:  mov     w0, #0x15                       // #21
+    0.00 :   b28b0:  mov     w2, #0x18                       // #24
+    0.00 :   b28b4:  bl      d41d0 <<std::io::error::Error>::new::<&str>>
+    0.00 :   b28b8:  b       b27fc <btrcmpr::lz::decode+0x10cc>
+    0.00 :   b28bc:  mov     x28, x10
+    0.00 :   b28c0:  str     x10, [sp, #368]
+    0.00 :   b28c4:  b       b28e4 <btrcmpr::lz::decode+0x11b4>
+    0.00 :   b28c8:  mov     x26, x11
+    0.00 :   b28cc:  mov     w28, #0x43                      // #67
+    0.00 :   b28d0:  mov     w8, #0x43                       // #67
+    0.00 :   b28d4:  str     x8, [sp, #368]
+    0.00 :   b28d8:  adrp    x8, 14d000 <anon.47f35297d5cefb655c6a3c2d27dd7a1f.69.llvm.6840153844542959849+0x100>
+    0.00 :   b28dc:  add     x8, x8, #0x3f8
+    0.00 :   b28e0:  str     x8, [sp, #184]
+    0.00 :   b28e4:  mov     x0, x26
+    0.00 :   b28e8:  mov     x1, x28
+    0.00 :   b28ec:  ldr     x2, [sp, #368]
+    0.00 :   b28f0:  ldr     x3, [sp, #184]
+    0.00 :   b28f4:  bl      10928 <core::slice::index::slice_index_fail>
+    0.00 :   b28f8:  b       b29c8 <btrcmpr::lz::decode+0x1298>
+    0.00 :   b28fc:  str     x28, [sp, #368]
+    0.00 :   b2900:  adrp    x8, 14d000 <anon.47f35297d5cefb655c6a3c2d27dd7a1f.69.llvm.6840153844542959849+0x100>
+    0.00 :   b2904:  add     x8, x8, #0x398
+    0.00 :   b2908:  b       b28e0 <btrcmpr::lz::decode+0x11b0>
+    0.00 :   b290c:  mov     x26, x17
+    0.00 :   b2910:  adrp    x8, 14d000 <anon.47f35297d5cefb655c6a3c2d27dd7a1f.69.llvm.6840153844542959849+0x100>
+    0.00 :   b2914:  add     x8, x8, #0x380
+    0.00 :   b2918:  b       b28e0 <btrcmpr::lz::decode+0x11b0>
+    0.00 :   b291c:  ldr     x0, [sp, #312]
+    0.00 :   b2920:  str     x9, [sp, #320]
+    0.00 :   b2924:  b       b2934 <btrcmpr::lz::decode+0x1204>
+    0.00 :   b2928:  ldr     x0, [sp, #312]
+    0.00 :   b292c:  ldr     x8, [sp, #272]
+    0.00 :   b2930:  str     x8, [sp, #320]
+    0.00 :   b2934:  ldr     x28, [sp, #368]
+    0.00 :   b2938:  adrp    x8, 14d000 <anon.47f35297d5cefb655c6a3c2d27dd7a1f.69.llvm.6840153844542959849+0x100>
+    0.00 :   b293c:  add     x8, x8, #0x68
+    0.00 :   b2940:  str     x8, [sp, #176]
+    0.00 :   b2944:  ldr     x1, [sp, #320]
+    0.00 :   b2948:  mov     x2, x28
+    0.00 :   b294c:  ldr     x3, [sp, #176]
+    0.00 :   b2950:  bl      10928 <core::slice::index::slice_index_fail>
+    0.00 :   b2954:  b       b29c8 <btrcmpr::lz::decode+0x1298>
+    0.00 :   b2958:  ldr     x26, [sp, #304]
+    0.00 :   b295c:  add     x28, x26, #0x3
+    0.00 :   b2960:  mov     w8, #0x43                       // #67
+    0.00 :   b2964:  str     x8, [sp, #368]
+    0.00 :   b2968:  adrp    x8, 14d000 <anon.47f35297d5cefb655c6a3c2d27dd7a1f.69.llvm.6840153844542959849+0x100>
+    0.00 :   b296c:  add     x8, x8, #0x3b0
+    0.00 :   b2970:  b       b28e0 <btrcmpr::lz::decode+0x11b0>
+    0.00 :   b2974:  mov     x0, #0xffffffffffffffff         // #-1
+    0.00 :   b2978:  adrp    x8, 14d000 <anon.47f35297d5cefb655c6a3c2d27dd7a1f.69.llvm.6840153844542959849+0x100>
+    0.00 :   b297c:  add     x8, x8, #0x320
+    0.00 :   b2980:  b       b2990 <btrcmpr::lz::decode+0x1260>
+    0.00 :   b2984:  mov     x0, x14
+    0.00 :   b2988:  adrp    x8, 14d000 <anon.47f35297d5cefb655c6a3c2d27dd7a1f.69.llvm.6840153844542959849+0x100>
+    0.00 :   b298c:  add     x8, x8, #0x338
+    0.00 :   b2990:  str     x8, [sp, #168]
+    0.00 :   b2994:  ldp     x1, x2, [sp, #160]
+    0.00 :   b2998:  bl      10770 <core::panicking::panic_bounds_check>
+    0.00 :   b299c:  b       b29c8 <btrcmpr::lz::decode+0x1298>
+    0.00 :   b29a0:  mov     w0, #0x40                       // #64
+    0.00 :   b29a4:  mov     w8, #0x40                       // #64
+    0.00 :   b29a8:  str     x8, [sp, #160]
+    0.00 :   b29ac:  adrp    x8, 14d000 <anon.47f35297d5cefb655c6a3c2d27dd7a1f.69.llvm.6840153844542959849+0x100>
+    0.00 :   b29b0:  add     x8, x8, #0x98
+    0.00 :   b29b4:  b       b2990 <btrcmpr::lz::decode+0x1260>
+    0.00 :   b29b8:  adrp    x2, 14d000 <anon.47f35297d5cefb655c6a3c2d27dd7a1f.69.llvm.6840153844542959849+0x100>
+    0.00 :   b29bc:  add     x2, x2, #0x3c8
+    0.00 :   b29c0:  mov     w1, #0x43                       // #67
+    0.00 :   b29c4:  bl      10770 <core::panicking::panic_bounds_check>
+    0.00 :   b29c8:  brk     #0x1
+    0.00 :   b29cc:  b       b2a1c <btrcmpr::lz::decode+0x12ec>
+    0.00 :   b29d0:  b       b2a1c <btrcmpr::lz::decode+0x12ec>
+    0.00 :   b29d4:  b       b2a1c <btrcmpr::lz::decode+0x12ec>
+    0.00 :   b29d8:  b       b2a1c <btrcmpr::lz::decode+0x12ec>
+    0.00 :   b29dc:  b       b2a1c <btrcmpr::lz::decode+0x12ec>
+    0.00 :   b29e0:  b       b2a1c <btrcmpr::lz::decode+0x12ec>
+    0.00 :   b29e4:  b       b2a1c <btrcmpr::lz::decode+0x12ec>
+    0.00 :   b29e8:  b       b2a1c <btrcmpr::lz::decode+0x12ec>
+    0.00 :   b29ec:  str     x25, [sp, #344]
+    0.00 :   b29f0:  mov     x26, x0
+    0.00 :   b29f4:  b       b2a3c <btrcmpr::lz::decode+0x130c>
+    0.00 :   b29f8:  str     x25, [sp, #344]
+    0.00 :   b29fc:  mov     x26, x0
+    0.00 :   b2a00:  b       b2a58 <btrcmpr::lz::decode+0x1328>
+    0.00 :   b2a04:  mov     x26, x0
+    0.00 :   b2a08:  b       b2a74 <btrcmpr::lz::decode+0x1344>
+    0.00 :   b2a0c:  mov     x26, x0
+    0.00 :   b2a10:  b       b2a90 <btrcmpr::lz::decode+0x1360>
+    0.00 :   b2a14:  mov     x26, x0
+    0.00 :   b2a18:  b       b2aa8 <btrcmpr::lz::decode+0x1378>
+    0.00 :   b2a1c:  mov     x26, x0
+    0.00 :   b2a20:  ldr     x8, [sp, #352]
+    0.00 :   b2a24:  tst     x8, #0x7fffffffffffffff
+    0.00 :   b2a28:  b.eq    b2a3c <btrcmpr::lz::decode+0x130c>  // b.none
+    0.00 :   b2a2c:  ldr     x0, [sp, #392]
+    0.00 :   b2a30:  ldr     x1, [sp, #352]
+    0.00 :   b2a34:  mov     w2, #0x1                        // #1
+    0.00 :   b2a38:  bl      1ecb0 <__rustc::__rust_dealloc>
+    0.00 :   b2a3c:  ldr     x8, [sp, #384]
+    0.00 :   b2a40:  tst     x8, #0x7fffffffffffffff
+    0.00 :   b2a44:  b.eq    b2a58 <btrcmpr::lz::decode+0x1328>  // b.none
+    0.00 :   b2a48:  ldr     x0, [sp, #408]
+    0.00 :   b2a4c:  ldr     x1, [sp, #384]
+    0.00 :   b2a50:  mov     w2, #0x1                        // #1
+    0.00 :   b2a54:  bl      1ecb0 <__rustc::__rust_dealloc>
+    0.00 :   b2a58:  ldr     x8, [sp, #400]
+    0.00 :   b2a5c:  tst     x8, #0x7fffffffffffffff
+    0.00 :   b2a60:  b.eq    b2a74 <btrcmpr::lz::decode+0x1344>  // b.none
+    0.00 :   b2a64:  ldr     x0, [sp, #344]
+    0.00 :   b2a68:  ldr     x1, [sp, #400]
+    0.00 :   b2a6c:  mov     w2, #0x1                        // #1
+    0.00 :   b2a70:  bl      1ecb0 <__rustc::__rust_dealloc>
+    0.00 :   b2a74:  ldur    x8, [x29, #-8]
+    0.00 :   b2a78:  tst     x8, #0x7fffffffffffffff
+    0.00 :   b2a7c:  b.eq    b2a90 <btrcmpr::lz::decode+0x1360>  // b.none
+    0.00 :   b2a80:  mov     x0, x23
+    0.00 :   b2a84:  ldur    x1, [x29, #-8]
+    0.00 :   b2a88:  mov     w2, #0x1                        // #1
+    0.00 :   b2a8c:  bl      1ecb0 <__rustc::__rust_dealloc>
+    0.00 :   b2a90:  tst     x22, #0x7fffffffffffffff
+    0.00 :   b2a94:  b.eq    b2aa8 <btrcmpr::lz::decode+0x1378>  // b.none
+    0.00 :   b2a98:  mov     x0, x21
+    0.00 :   b2a9c:  mov     x1, x22
+    0.00 :   b2aa0:  mov     w2, #0x1                        // #1
+    0.00 :   b2aa4:  bl      1ecb0 <__rustc::__rust_dealloc>
+    0.00 :   b2aa8:  tst     x20, #0x7fffffffffffffff
+    0.00 :   b2aac:  b.eq    b2ac0 <btrcmpr::lz::decode+0x1390>  // b.none
+    0.00 :   b2ab0:  mov     x0, x19
+    0.00 :   b2ab4:  mov     x1, x20
+    0.00 :   b2ab8:  mov     w2, #0x1                        // #1
+    0.00 :   b2abc:  bl      1ecb0 <__rustc::__rust_dealloc>
+    0.00 :   b2ac0:  mov     x0, x26
+    0.00 :   b2ac4:  bl      a2e0 <_Unwind_Resume@plt>

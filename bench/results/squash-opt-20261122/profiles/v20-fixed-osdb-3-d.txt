@@ -1,0 +1,28 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 10K of event 'cycles:u'
+# Event count (approx.): 1096432892
+#
+# Overhead       Samples        Period  Command  Shared Object          Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+# ........  ............  ............  .......  .....................  ...................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    35.88%          3934     393411802  profile  profile                [.] btrcmpr::dynrow::unpack
+     9.98%          1094     109403282  profile  profile                [.] btrcmpr::dynrow::Cells::at
+     9.45%          1036     103603108  profile  profile                [.] btrcmpr::dynrow::read_cells
+     5.31%           582      58201746  profile  profile                [.] btrcmpr::palette::vector
+     5.16%           566      56601698  profile  libc.so.6              [.] 0x00000000000a30a8
+     3.44%           377      37701131  profile  libc.so.6              [.] 0x00000000000a30c0
+     3.34%           366      36601098  profile  libc.so.6              [.] 0x00000000000a3b68
+     2.76%           303      30300909  profile  profile                [.] btrcmpr::alphabet::get
+     1.74%           191      19100573  profile  profile                [.] btrcmpr::ans::get_context
+     1.54%           169      16900507  profile  libc.so.6              [.] 0x00000000000a30b0
+     1.50%           164      16400492  profile  profile                [.] btrcmpr::huff::short::get
+     1.43%           157      15700471  profile  libc.so.6              [.] 0x00000000000a30ac
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

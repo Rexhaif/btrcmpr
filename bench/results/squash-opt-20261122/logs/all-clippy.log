@@ -1,0 +1,19 @@
+    Checking btrcmpr v0.1.0 (/srv/nvme/btrcmpr)
+error: the loop variable `j` is only used to index `pool`
+   --> src/fixedtext.rs:121:22
+    |
+121 |             for j in 0..width {
+    |                      ^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#needless_range_loop
+    = note: `-D clippy::needless-range-loop` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::needless_range_loop)]`
+help: consider using an iterator
+    |
+121 -             for j in 0..width {
+121 +             for <item> in pool.iter().take(width) {
+    |
+
+error: could not compile `btrcmpr` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `btrcmpr` (lib test) due to 1 previous error

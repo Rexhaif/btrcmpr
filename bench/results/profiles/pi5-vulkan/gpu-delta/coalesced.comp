@@ -1,0 +1,20 @@
+#version 450
+layout(local_size_x=64) in;
+layout(set=0,binding=0,std430) readonly buffer Samples{uint samples[];};
+layout(set=0,binding=1,std430) readonly buffer Parameters{uint groups;uint per_block;};
+layout(set=0,binding=2,std430) writeonly buffer Widths{uint widths[];};
+shared uint partial[64];
+void main(){
+ uint j=gl_GlobalInvocationID.x,id=j>>3u,lane=gl_LocalInvocationIndex;
+ uint mask=0;
+ if(id<groups){
+   uint x=samples[j],prev=((j&((per_block<<3u)-1u))==0u)?0u:samples[j-1u]>>16u;
+   uint d=(x-prev)&65535u,e=((x>>16u)-x)&65535u;
+   mask=(((d<<1u)^(-(d>>15u)))|((e<<1u)^(-(e>>15u))))&65535u;
+ }
+ partial[lane]=mask; barrier();
+ if((lane&7u)==0u&&id<groups){
+  for(uint k=1u;k<8u;++k)mask|=partial[lane+k];
+  widths[id]=uint(findMSB(mask)+1);
+ }
+}

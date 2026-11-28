@@ -1,0 +1,5 @@
+file,level,codec,raw,archive,enc,dec,rounds
+paper-100k.pdf,1,btrcmpr,102400,82683,0.000523389,3.9307e-05,7
+paper-100k.pdf,1,zstd,102400,83404,0.000190889,6.487e-05,7
+geo.protodata,1,btrcmpr,118588,18648,0.000353908,0.000119617,7
+geo.protodata,1,zstd,118588,21034,0.000161797,8.7453e-05,7

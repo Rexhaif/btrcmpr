@@ -1,0 +1,18 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 800  of event 'cycles:u'
+# Event count (approx.): 29149493
+#
+# Overhead  Command  Shared Object          Symbol                                                                
+# ........  .......  .....................  ......................................................................
+#
+    82.32%  profile  profile                [.] btrcmpr::lz::decode
+    16.33%  profile  profile                [.] btrcmpr::huff::short::get
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#
