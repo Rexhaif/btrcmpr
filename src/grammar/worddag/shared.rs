@@ -16,8 +16,11 @@ pub(crate) struct Plan {
     storage: usize,
 }
 impl Plan {
-    pub(crate) fn preset(level: u8) -> Option<Self> {
+    pub(crate) fn preset_for(level: u8, size: usize) -> Option<Self> {
         let (local, share, pooled, minimum, conditional, storage) = match level {
+            10 => (49152, 2, 0, 3, false, 0),
+            11..=12 => (65536, 2, 0, 3, false, 0),
+            13..=15 => (65536, 4, 0, 3, false, 0),
             16 => (65536, 2, 0, 3, false, 0),
             17 => (65536, 4, 0, 3, false, 0),
             18 => (65536, 4, 65536, 3, false, 0),
@@ -26,6 +29,11 @@ impl Plan {
             21 => (32768, 4, 131072, 2, true, 1),
             22 => (32768, 4, 131072, 2, true, 5),
             _ => return None,
+        };
+        let (local, share, pooled, conditional, storage) = if size < 2 << 20 {
+            (local.min(16384), share, pooled.min(32768), false, 0)
+        } else {
+            (local, share, pooled, conditional, storage)
         };
         Some(Self {
             local,

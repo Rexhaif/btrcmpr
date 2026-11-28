@@ -89,7 +89,7 @@ pub(crate) fn tokenize(s: &[u8], kind: usize) -> (Vec<Term>, Vec<u32>) {
     (terms, ids)
 }
 pub(crate) fn plain<'a>(p: &mut &'a [u8], limit: usize) -> Result<std::borrow::Cow<'a, [u8]>> {
-    if !matches!(p.get(4), Some(0 | 1 | 2 | 4 | 5)) {
+    if !matches!(p.get(4), Some(0 | 1 | 2 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11)) {
         return Err(bad());
     }
     ans::get(p, limit)

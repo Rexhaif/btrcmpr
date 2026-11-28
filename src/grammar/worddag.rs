@@ -59,6 +59,7 @@ struct EncodeBook {
     rows: [(usize, usize, usize); 65],
 }
 struct DecodeBook {
+    advance: [u64; 256],
     meta: [Meta; 256],
     spell: Vec<u8>,
 }
@@ -88,9 +89,15 @@ fn build_book(
     let mut groups: Vec<Group> = vec![];
     let mut ord = Vec::new();
     let mut rows = [(0usize, 0usize, 0usize); 65];
+    let mut widths: [Vec<usize>; 65] = std::array::from_fn(|_| Vec::new());
+    for (j, term) in terms.iter().enumerate() {
+        if alive[j] {
+            widths[usize::from(term.len)].push(j);
+        }
+    }
     for (w, row) in rows.iter_mut().enumerate().skip(1) {
         let start = ord.len();
-        ord.extend((0..terms.len()).filter(|&j| usize::from(terms[j].len) == w && uses[j] != 0));
+        ord.extend(widths[w].iter().copied().filter(|&j| uses[j] != 0));
         ord[start..].sort_unstable_by_key(|&j| (std::cmp::Reverse(uses[j]), j));
         let hi = ord.len();
         let mut block = 1;
@@ -106,10 +113,7 @@ fn build_book(
             at = end;
             block *= 2;
         }
-        ord.extend(
-            (0..terms.len())
-                .filter(|&j| usize::from(terms[j].len) == w && uses[j] == 0 && alive[j]),
-        );
+        ord.extend(widths[w].iter().copied().filter(|&j| uses[j] == 0));
         ord[hi..].sort_unstable_by_key(|&j| (std::cmp::Reverse(refs[j]), j));
         *row = (start, hi, ord.len());
     }
@@ -372,7 +376,15 @@ fn read_book(p: &mut &[u8], n: usize) -> Result<(usize, DecodeBook)> {
     if from != raw.len() || lx != keeps.len() || ix != lv.len() {
         return Err(bad());
     }
-    Ok((nt, DecodeBook { meta, spell }))
+    let advance = meta.map(|m| (u64::from(m.w) << 32) | u64::from(m.k));
+    Ok((
+        nt,
+        DecodeBook {
+            advance,
+            meta,
+            spell,
+        },
+    ))
 }
 fn read_root(mut p: &[u8], nt: usize, book: &DecodeBook, dst: &mut [u8]) -> Result<()> {
     let n = dst.len();
@@ -380,7 +392,11 @@ fn read_root(mut p: &[u8], nt: usize, book: &DecodeBook, dst: &mut [u8]) -> Resu
         return Err(bad());
     }
 
-    let DecodeBook { meta, spell } = book;
+    let DecodeBook {
+        advance,
+        meta,
+        spell,
+    } = book;
     // The optional rank alphabet has exactly one layer of conditioning;
     // context::get validates that its own payload is a plain entropy stream.
     let h = if matches!(p.get(4), Some(22)) {
@@ -392,65 +408,90 @@ fn read_root(mut p: &[u8], nt: usize, book: &DecodeBook, dst: &mut [u8]) -> Resu
     if h.len() != nt || p.len() != nb {
         return Err(bad());
     }
-    let mut stream = Vec::from(p);
-    stream.extend([0; 8]);
-    let (mut at, mut bit) = (0usize, 0usize);
-    let mut block = [Meta::default(); 32];
-    let mut pos = [0usize; 32];
-    let mut fields = [0usize; 32];
-    let mut source = [0usize; 32];
+    let tail_start = nb.saturating_sub(3);
+    let mut tail = [0u8; 8];
+    tail[..nb - tail_start].copy_from_slice(&p[tail_start..]);
+    let mut state = 0u64;
+    let mut positions = [0u64; 32];
+    let mut copy = [0u64; 32];
     for tile in h.chunks(32) {
-        for (j, &head) in tile.iter().enumerate() {
-            let m = meta[usize::from(head)];
-            block[j] = m;
-            pos[j] = at;
-            fields[j] = bit;
-            at += usize::from(m.w);
-            bit += usize::from(m.k);
+        let mut group = tile.chunks_exact(4);
+        for (heads, pos) in (&mut group).zip(positions.chunks_exact_mut(4)) {
+            let a = advance[heads[0] as usize];
+            let b = advance[heads[1] as usize];
+            let c = advance[heads[2] as usize];
+            let d = advance[heads[3] as usize];
+            let ab = a + b;
+            pos.copy_from_slice(&[state, state + a, state + ab, state + ab + c]);
+            state += ab + (c + d);
         }
+        let rest = group.remainder();
+        for (&head, pos) in rest.iter().zip(&mut positions[tile.len() - rest.len()..]) {
+            *pos = state;
+            state += advance[head as usize];
+        }
+        let at = (state >> 32) as usize;
+        let bit = state as u32 as usize;
         if at > n || bit > nb * 8 {
             return Err(bad());
         }
         let mut invalid = 0;
-        for (j, d) in source[..tile.len()].iter_mut().enumerate() {
-            let m = block[j];
-            let b = fields[j];
-            let v = unsafe { stream.as_ptr().add(b / 8).cast::<u32>().read_unaligned() }.to_le();
-            let x = (v >> (b & 7)) & ((1 << m.k) - 1);
-            invalid |= u32::from(x >= m.n);
-            *d = (m.start + x * u32::from(m.w)) as usize;
+        let full = bit / 8 + 4 <= nb;
+        for (j, &head) in tile.iter().enumerate() {
+            let m = meta[head as usize];
+            let b = positions[j] as u32 as usize;
+            let byte = b / 8;
+            let base = if full || byte + 4 <= nb {
+                p[byte..].as_ptr()
+            } else {
+                tail[byte - tail_start..].as_ptr()
+            };
+            // A bulk read fits in p; the final three bytes have a separate padded copy.
+            let v = unsafe { base.cast::<u32>().read_unaligned() }.to_le();
+            let id = (v >> (b & 7)) & ((1 << m.k) - 1);
+            invalid |= u32::from(id >= m.n);
+            let src = m.start + id * u32::from(m.w);
+            copy[j] = u64::from(src) | (u64::from(m.w) << 32);
             #[cfg(target_arch = "aarch64")]
             unsafe {
-                core::arch::asm!("prfm pldl1keep, [{p}]",p=in(reg)spell.as_ptr().wrapping_add(*d), options(nostack,readonly,preserves_flags));
+                core::arch::asm!("prfm pldl1keep, [{p}]",p=in(reg)spell.as_ptr().wrapping_add(src as usize),options(nostack,readonly,preserves_flags));
             }
         }
         if invalid != 0 {
             return Err(bad());
         }
-        for j in 0..tile.len() {
-            let w = usize::from(block[j].w);
-            let q = source[j];
-            let d = pos[j];
-            if at + 64 <= n {
+        if at + 64 <= n {
+            for j in 0..tile.len() {
+                let q = copy[j] as u32 as usize;
+                let w = copy[j] >> 32;
+                let d = (positions[j] >> 32) as usize;
+                // The spelling table is padded by 64 bytes and the tile has 64 bytes of output space.
                 unsafe {
-                    let s = spell.as_ptr().add(q);
-                    let o = dst.as_mut_ptr().add(d);
-                    crate::lz::copy16(s, o);
+                    let src = spell.as_ptr().add(q);
+                    let dst = dst.as_mut_ptr().add(d);
+                    crate::lz::copy16(src, dst);
                     if w > 16 {
-                        crate::lz::copy16(s.add(16), o.add(16));
+                        crate::lz::copy16(src.add(16), dst.add(16));
                         if w > 32 {
-                            crate::lz::copy16(s.add(32), o.add(32));
+                            crate::lz::copy16(src.add(32), dst.add(32));
                             if w > 48 {
-                                crate::lz::copy16(s.add(48), o.add(48));
+                                crate::lz::copy16(src.add(48), dst.add(48));
                             }
                         }
                     }
                 }
-            } else {
+            }
+        } else {
+            for j in 0..tile.len() {
+                let q = copy[j] as u32 as usize;
+                let w = (copy[j] >> 32) as usize;
+                let d = (positions[j] >> 32) as usize;
                 dst[d..d + w].copy_from_slice(&spell[q..q + w]);
             }
         }
     }
+    let at = (state >> 32) as usize;
+    let bit = state as u32 as usize;
     if at != n || nb != bit.div_ceil(8) || (!bit.is_multiple_of(8) && p[bit / 8] >> (bit & 7) != 0)
     {
         return Err(bad());

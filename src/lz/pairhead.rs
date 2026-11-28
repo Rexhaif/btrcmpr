@@ -5,6 +5,7 @@ use super::{MASK, word};
 fn index<const P: usize, const B: usize>(w: u64) -> usize {
     ((w << (64 - 8 * P)).wrapping_mul(0x9e3779b97f4a7c15) >> (64 - B)) as usize
 }
+#[cfg(test)]
 #[inline(always)]
 fn check(s: &[u8], i: usize, prefix: u64, slot: u32) -> Option<(usize, u64)> {
     if (slot ^ (prefix as u32) << 21) > MASK as u32 {
@@ -19,6 +20,7 @@ fn check(s: &[u8], i: usize, prefix: u64, slot: u32) -> Option<(usize, u64)> {
     let fail = (x as u32) != 0 || (x >> 32) as u8 != 0 && i - q > 12000;
     if fail { None } else { Some((q, history)) }
 }
+#[cfg(test)]
 fn parse<const P: usize, const B: usize, const TAIL: usize>(
     s: &[u8],
     mut emit: impl FnMut(usize, usize, usize, usize),
@@ -75,12 +77,141 @@ fn parse<const P: usize, const B: usize, const TAIL: usize>(
     }
     anchor
 }
+#[cfg(test)]
 pub(super) fn walk(s: &[u8], key: usize, emit: impl FnMut(usize, usize, usize, usize)) -> usize {
     if key == 10 {
         parse::<7, 14, 1>(s, emit)
     } else {
         parse::<6, 15, 2>(s, emit)
     }
+}
+
+struct PairBuf {
+    t: Vec<u32>,
+    epoch: u32,
+}
+
+#[inline(always)]
+fn check_gen(s: &[u8], i: usize, prefix: u64, slot: u32, tag: u32) -> Option<(usize, u64)> {
+    if (slot ^ tag) > MASK as u32 {
+        return None;
+    }
+    let q = slot as usize & MASK;
+    if q >= i {
+        return None;
+    }
+    debug_assert!(i + 8 <= s.len());
+    let history = unsafe { s.as_ptr().add(q).cast::<u64>().read_unaligned() }.to_le();
+    let x = history ^ prefix;
+    let fail = (x as u32) != 0 || ((x >> 32) as u8 != 0 && i - q > 12000);
+    if fail { None } else { Some((q, history)) }
+}
+
+fn parse_fast<const P: usize, const B: usize, const TAIL: usize>(
+    s: &[u8],
+    buf: &mut PairBuf,
+    mut emit: impl FnMut(usize, usize, usize, usize),
+) -> usize {
+    if s.len() < 9 {
+        return 0;
+    }
+    debug_assert!(s.len() <= MASK + 1 && P <= 7);
+    let sz = 1usize << B;
+    if buf.t.len() < sz {
+        buf.t.resize(sz, 0);
+        buf.t.fill(0);
+        buf.epoch = 1;
+    } else {
+        buf.epoch += 1;
+        // 3-bit epoch (1..=7) leaves 8 bits of fingerprint (1/256 false positive rate!)
+        if buf.epoch >= 8 {
+            buf.t.fill(0);
+            buf.epoch = 1;
+        }
+    }
+    let gen_bits = buf.epoch << 29;
+    let t = &mut buf.t[..sz];
+    let first = word(s, 0);
+    let tag0 = gen_bits | (((first as u32) & 0xff) << 21);
+    t[index::<P, B>(first)] = tag0;
+    let mut i = 1;
+    let mut anchor = 0;
+    while i + 8 <= s.len() {
+        let w = word(s, i);
+        let h = index::<P, B>(w);
+        let tag = gen_bits | (((w as u32) & 0xff) << 21);
+        let slot = tag | i as u32;
+        let old = unsafe { *t.get_unchecked(h) };
+        let found = if i + 9 <= s.len() {
+            let prefix = w >> 8;
+            let h1 = index::<P, B>(prefix);
+            let mut old1 = unsafe { *t.get_unchecked(h1) };
+            if h == h1 {
+                old1 = slot;
+            }
+            unsafe { *t.get_unchecked_mut(h) = slot };
+            if let Some((q, v)) = check_gen(s, i, w, old, tag) {
+                Some((i, q, v ^ w))
+            } else {
+                let tag1 = gen_bits | (((prefix as u32) & 0xff) << 21);
+                unsafe { *t.get_unchecked_mut(h1) = tag1 | (i + 1) as u32 };
+                let hit = check_gen(s, i + 1, prefix, old1, tag1);
+                if hit.is_none() {
+                    i += 2;
+                    continue;
+                }
+                hit.map(|(q, v)| (i + 1, q, v ^ word(s, i + 1)))
+            }
+        } else {
+            unsafe { *t.get_unchecked_mut(h) = slot };
+            check_gen(s, i, w, old, tag).map(|(q, v)| (i, q, v ^ w))
+        };
+        let Some((at, q, d)) = found else { break };
+        let n = super::lengthword::forward(s, q, at, d);
+        let back = super::lengthword::backward(s, anchor, q, at);
+        emit(anchor, at - back, n + back, at - q);
+        i = at + n;
+        anchor = i;
+        for j in i - TAIL..i {
+            if j + 8 <= s.len() {
+                let v = word(s, j);
+                let tj = gen_bits | (((v as u32) & 0xff) << 21);
+                unsafe { *t.get_unchecked_mut(index::<P, B>(v)) = tj | j as u32 };
+            }
+        }
+    }
+    anchor
+}
+
+pub(super) fn walk_fast(
+    s: &[u8],
+    key: usize,
+    emit: impl FnMut(usize, usize, usize, usize),
+) -> usize {
+    thread_local! {
+        static SCRATCH: std::cell::RefCell<PairBuf> = const {
+            std::cell::RefCell::new(PairBuf { t: Vec::new(), epoch: 0 })
+        };
+    }
+    SCRATCH.with_borrow_mut(|buf| {
+        if key == 10 {
+            if s.len() <= 16384 {
+                parse_fast::<7, 12, 1>(s, buf, emit)
+            } else {
+                parse_fast::<7, 14, 1>(s, buf, emit)
+            }
+        } else if s.len() <= 8192 {
+            parse_fast::<5, 11, 2>(s, buf, emit)
+        } else if s.len() <= 16384 {
+            parse_fast::<5, 12, 2>(s, buf, emit)
+        } else if s.len() <= 48 << 10 {
+            parse_fast::<5, 13, 2>(s, buf, emit)
+        } else if s.len() <= 128 << 10 {
+            parse_fast::<6, 14, 2>(s, buf, emit)
+        } else {
+            parse_fast::<6, 15, 2>(s, buf, emit)
+        }
+    })
 }
 #[cfg(test)]
 mod tests {

@@ -1,3 +1,4 @@
+#![allow(dead_code)]
 // The complete alphabet, including unseen bytes, lets one block price a run
 // of neighboring blocks. Each block carries its own canonical palette header.
 use super::{Code, rankgroups};
@@ -82,7 +83,7 @@ impl Model {
         Some(m)
     }
     pub(crate) fn put(&self, data: &[u8], out: &mut Vec<u8>) -> bool {
-        self.put_padded::<true>(data, out)
+        self.put_padded::<false>(data, out)
     }
     fn put_padded<const FULL: bool>(&self, data: &[u8], out: &mut Vec<u8>) -> bool {
         if data.len() < 2048 {

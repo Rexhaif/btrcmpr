@@ -1,13 +1,13 @@
 // Group like sections of archived object files. Every byte, including archive
 // padding and unknown sections, has an explicit place in the inverse layout.
 use crate::{Frame, Result, bad, parallel, take, u32in};
-use std::{cell::RefCell, io::Write};
+use std::io::Write;
 #[derive(Clone, Copy, Debug)]
-struct Piece {
-    start: usize,
-    len: usize,
-    w: u8,
-    phase: u8,
+pub(crate) struct Piece {
+    pub(crate) start: usize,
+    pub(crate) len: usize,
+    pub(crate) w: u8,
+    pub(crate) phase: u8,
 }
 #[derive(Debug)]
 pub(crate) struct Layout {
@@ -21,7 +21,7 @@ fn le16(d: &[u8], at: usize) -> Option<usize> {
 fn le64(d: &[u8], at: usize) -> Option<usize> {
     usize::try_from(u64::from_le_bytes(d.get(at..at + 8)?.try_into().ok()?)).ok()
 }
-fn octal(d: &[u8]) -> Option<usize> {
+pub(crate) fn octal(d: &[u8]) -> Option<usize> {
     let mut val = 0usize;
     let mut seen = false;
     for &b in d {
@@ -84,7 +84,7 @@ impl Layout {
             sizes,
         )
     }
-    fn new(pieces: Vec<Piece>, sizes: Vec<usize>) -> Self {
+    pub(crate) fn new(pieces: Vec<Piece>, sizes: Vec<usize>) -> Self {
         let mut plan = Self {
             pieces,
             sizes,
@@ -390,7 +390,7 @@ impl Layout {
         v
     }
 }
-thread_local! {static SCRATCH:RefCell<Vec<u8>>=const{RefCell::new(Vec::new())};}
+static SCRATCH: crate::Pool<Vec<u8>> = crate::Pool::new();
 fn unit(w: u8) -> usize {
     if w == 64 { 4 } else { 4 * w as usize }
 }
@@ -450,7 +450,7 @@ pub(crate) fn compress(
                     let p = group[0];
                     compress_group(&src[p.start..p.start + p.len])?
                 } else {
-                    SCRATCH.with_borrow_mut(|b| {
+                    SCRATCH.with(Vec::new, |b| {
                         b.clear();
                         for p in group {
                             b.extend_from_slice(&src[p.start..p.start + p.len])
@@ -547,11 +547,14 @@ pub(crate) fn restore(
                 }
                 return Ok(());
             }
-            SCRATCH.with_borrow_mut(|b| {
-                b.resize(n, 0);
-                f(src, b)?;
+            SCRATCH.with(Vec::new, |b| {
+                if b.len() < n {
+                    b.resize(n, 0);
+                }
+                let buf = &mut b[..n];
+                f(src, buf)?;
                 for (at, d) in row {
-                    d.copy_from_slice(&b[at..at + d.len()])
+                    d.copy_from_slice(&buf[at..at + d.len()])
                 }
                 Ok(())
             })

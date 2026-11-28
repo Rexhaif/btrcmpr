@@ -1,5 +1,5 @@
 // Each offset code depends on the previous three absolute offsets.
-use super::{Streams, lenout, quicktwo};
+use super::{Streams, lenout};
 use std::arch::aarch64::*;
 
 const fn order() -> [[u8; 8]; 256] {
@@ -139,10 +139,17 @@ fn grouped<const N: usize, const M: usize>(
     key: usize,
     entropy: (usize, usize),
 ) -> Vec<u8> {
-    let (st, end) = parsed::<N, M>(s, key, entropy);
-    st.finish(s, end, archive)
+    thread_local! {
+        static BUF: std::cell::RefCell<Streams> = std::cell::RefCell::new(Streams::new());
+    }
+    BUF.with_borrow_mut(|st| {
+        st.clear_reuse();
+        let end = parsed_into::<N, M>(s, key, entropy, st);
+        st.finish_borrow(s, end, archive)
+    })
 }
 
+#[allow(dead_code)]
 pub(super) fn parsed<const N: usize, const M: usize>(
     s: &[u8],
     key: usize,
@@ -165,18 +172,28 @@ pub(super) fn parsed_into<const N: usize, const M: usize>(
     // The native parser consumes >=4 distinct bytes per match. This bound
     // also covers the final speculative eight-byte store to each payload.
     let cap = s.len() / 4 + 8;
-    st.offs.reserve_exact(cap);
-    st.low.reserve_exact(cap);
-    st.mid.reserve_exact(cap);
-    st.tag.reserve_exact(cap);
-    st.lits.reserve_exact(s.len() + 8);
-    if M != 0 {
-        st.lens.reserve_exact(s.len() / 8 + 8);
+    if st.offs.capacity() < cap {
+        st.offs.reserve_exact(cap - st.offs.len());
+    }
+    if st.low.capacity() < cap {
+        st.low.reserve_exact(cap - st.low.len());
+    }
+    if st.mid.capacity() < cap {
+        st.mid.reserve_exact(cap - st.mid.len());
+    }
+    if st.tag.capacity() < cap {
+        st.tag.reserve_exact(cap - st.tag.len());
+    }
+    if st.lits.capacity() < s.len() + 8 {
+        st.lits.reserve_exact(s.len() + 8 - st.lits.len());
+    }
+    if M != 0 && st.lens.capacity() < s.len() / 8 + 8 {
+        st.lens.reserve_exact(s.len() / 8 + 8 - st.lens.len());
     }
     let mut queue = [0u32; N];
     queue[..3].copy_from_slice(&[8, 4, 1]);
     let mut used = 3;
-    let end = quicktwo::walk_grouped(s, key, |a, i, n, off| {
+    let end = super::pairhead::walk_fast(s, key, |a, i, n, off| {
         let ll = i - a;
         let ml = n - 4;
         st.tag.push(((ll.min(15) << 4) | ml.min(15)) as u8);

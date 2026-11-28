@@ -63,14 +63,18 @@ fn discover(s: &[u8], maxd: usize, effort: usize) -> Vec<usize> {
     } else {
         48
     };
-    let mut best: Vec<(u32, usize)> = (32..=maxd)
-        .map(|d| {
-            let mut price = 0;
-            for &i in &probe[..coarse] {
-                price += u32::from(at(s, i).abs_diff(at(s, i - d))).min(256)
-            }
-            (price, d)
-        })
+    let mut prices = vec![0u16; maxd - 31];
+    for &i in &probe[..coarse] {
+        let x = at(s, i);
+        let window = &s[(i - maxd) * 2..(i - 31) * 2];
+        for (price, word) in prices.iter_mut().zip(window.chunks_exact(2).rev()) {
+            *price += x.abs_diff(u16::from_le_bytes([word[0], word[1]])).min(256);
+        }
+    }
+    let mut best: Vec<(u32, usize)> = prices
+        .into_iter()
+        .enumerate()
+        .map(|(index, score)| (u32::from(score), index + 32))
         .collect();
     let count = if effort == 1 {
         4

@@ -7,17 +7,21 @@ fn letter(c: u8) -> bool {
     (c | 32).wrapping_sub(b'a') < 26
 }
 pub fn detect(s: &[u8]) -> bool {
-    if s.len() < 16384 {
+    if s.len() < 16384 || s.get(257..262) == Some(b"ustar") {
         return false;
     }
     let mut alpha = 0;
     let mut printable = 0;
+    let mut spaces = 0;
+    let mut markup = 0;
     for j in 0..512 {
         let c = s[(s.len() - 1) * j / 511];
         alpha += letter(c) as usize;
         printable += (c == 10 || c == 13 || (32..127).contains(&c)) as usize;
+        spaces += (c == b' ') as usize;
+        markup += (c == b'<' || c == b'>') as usize;
     }
-    alpha > 240 && printable > 470
+    alpha > 240 && printable > 470 && spaces > 32 && (markup < 36 || spaces > 44)
 }
 
 pub fn decode(mut p: &[u8], dst: &mut [u8]) -> Result<()> {

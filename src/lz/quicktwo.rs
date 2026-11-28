@@ -21,7 +21,8 @@ pub(super) fn encode(s: &[u8], archive: bool) -> Vec<u8> {
 pub(super) fn walk(s: &[u8], emit: impl FnMut(usize, usize, usize, usize)) -> usize {
     walk_key::<5, 15, 2, false>(s, emit)
 }
-#[cfg(target_arch = "aarch64")]
+#[cfg(all(test, target_arch = "aarch64"))]
+#[allow(dead_code)]
 #[inline(always)]
 pub(super) fn walk_grouped(
     s: &[u8],

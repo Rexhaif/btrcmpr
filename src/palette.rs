@@ -84,51 +84,87 @@ fn pack<const K: usize>(data: &[u8], map: &[Code; 256], heads: &mut [u8], tail: 
 fn pack_scalar<const K: usize>(data: &[u8], map: &[Code; 256], heads: &mut [u8], tail: &mut [u8]) {
     let mut bit = 0usize;
     let mut carry = 0u64;
-    let mut head_at = 0;
+    let mut hp = heads.as_mut_ptr();
+    let tptr = tail.as_mut_ptr();
     let mut chunks = data.chunks_exact(8);
     for group in &mut chunks {
         let mut heads8 = 0u64;
-        for j in 0..2 {
-            let i = 4 * j;
-            let a = map[group[i] as usize];
-            let b = map[group[i + 1] as usize];
-            let c = map[group[i + 2] as usize];
-            let d = map[group[i + 3] as usize];
-            let h = a.head as u64
+        unsafe {
+            let a = *map.get_unchecked(group[0] as usize);
+            let b = *map.get_unchecked(group[1] as usize);
+            let c = *map.get_unchecked(group[2] as usize);
+            let d = *map.get_unchecked(group[3] as usize);
+            heads8 |= a.head as u64
                 | ((b.head as u64) << K)
                 | ((c.head as u64) << (2 * K))
                 | ((d.head as u64) << (3 * K));
-            heads8 |= h << (j * 4 * K);
             let ab = a.rank as u64 | ((b.rank as u64) << a.width);
             let cd = c.rank as u64 | ((d.rank as u64) << c.width);
             let aw = a.width + b.width;
             let new_bits = aw + c.width + d.width;
             let v = carry | ((ab | (cd << aw)) << (bit & 7));
-            // The format includes 17 zero padding bytes after the tail.
-            tail[bit / 8..bit / 8 + 8].copy_from_slice(&v.to_le_bytes());
+            tptr.add(bit >> 3).cast::<u64>().write_unaligned(v.to_le());
             carry = v >> (((bit & 7) + new_bits as usize) & !7);
             bit += new_bits as usize;
+
+            let a = *map.get_unchecked(group[4] as usize);
+            let b = *map.get_unchecked(group[5] as usize);
+            let c = *map.get_unchecked(group[6] as usize);
+            let d = *map.get_unchecked(group[7] as usize);
+            let h = a.head as u64
+                | ((b.head as u64) << K)
+                | ((c.head as u64) << (2 * K))
+                | ((d.head as u64) << (3 * K));
+            heads8 |= h << (4 * K);
+            let ab = a.rank as u64 | ((b.rank as u64) << a.width);
+            let cd = c.rank as u64 | ((d.rank as u64) << c.width);
+            let aw = a.width + b.width;
+            let new_bits = aw + c.width + d.width;
+            let v = carry | ((ab | (cd << aw)) << (bit & 7));
+            tptr.add(bit >> 3).cast::<u64>().write_unaligned(v.to_le());
+            carry = v >> (((bit & 7) + new_bits as usize) & !7);
+            bit += new_bits as usize;
+
+            hp.cast::<u64>().write_unaligned(heads8.to_le());
+            hp = hp.add(K);
         }
-        heads[head_at..head_at + 8].copy_from_slice(&heads8.to_le_bytes());
-        head_at += K;
     }
     let mut h = 0u64;
     for (j, &s) in chunks.remainder().iter().enumerate() {
-        let a = map[s as usize];
+        let a = unsafe { *map.get_unchecked(s as usize) };
         h |= (a.head as u64) << (j * K);
         let v = carry | ((a.rank as u64) << (bit & 7));
-        tail[bit / 8..bit / 8 + 2].copy_from_slice(&(v as u16).to_le_bytes());
+        unsafe {
+            tptr.add(bit >> 3)
+                .cast::<u16>()
+                .write_unaligned((v as u16).to_le());
+        }
         carry = v >> (((bit & 7) + a.width as usize) & !7);
         bit += a.width as usize;
     }
-    heads[head_at..head_at + 8].copy_from_slice(&h.to_le_bytes());
+    unsafe { hp.cast::<u64>().write_unaligned(h.to_le()) };
     debug_assert_eq!(tail.len(), bit.div_ceil(8) + 17);
 }
 
 pub fn put(data: &[u8], counts: &[u32; 256], out: &mut Vec<u8>, ideal: f64, plan: usize) -> bool {
-    let mut syms: Vec<u8> = (0..=255).filter(|&i| counts[i as usize] > 0).collect();
+    if plan == 1 && ideal > data.len() as f64 * 6.0 {
+        return false;
+    }
+    let mut syms_buf = [0u8; 256];
+    let mut n = 0usize;
+    for i in 0..256usize {
+        if counts[i] > 0 {
+            syms_buf[n] = i as u8;
+            n += 1;
+        }
+    }
+    // On fast L1 path (`plan == 1`), avoid 3-4 bank palette (`n > 128`) where sequential
+    // `vqtbx4q_u8` banks are slower than 4-lane ASM Huffman!
+    if plan == 1 && n > 128 {
+        return false;
+    }
+    let syms = &mut syms_buf[..n];
     syms.sort_unstable_by_key(|&i| std::cmp::Reverse(counts[i as usize]));
-    let n = syms.len();
     let mut ps = [data.len() as u32; 512];
     ps[0] = 0;
     for (i, &sym) in syms.iter().enumerate() {
@@ -138,8 +174,9 @@ pub fn put(data: &[u8], counts: &[u32; 256], out: &mut Vec<u8>, ideal: f64, plan
         let policy = plan;
         if policy != 0 {
             let (best, widths) = rankgroups::plan(&ps, n, data.len(), policy);
-            if best < data.len() * 8 && (best as f64) <= ideal * 1.11 + 1024. {
-                return write_groups(data, out, &syms, &ps, widths);
+            let max_bits = ((data.len() * 8) as f64 * 0.97) as usize;
+            if best < max_bits && (best as f64) <= ideal * 1.035 + 512. {
+                return write_groups(data, out, syms, &ps, widths);
             }
             if policy != 3 {
                 return false;
@@ -167,7 +204,7 @@ pub fn put(data: &[u8], counts: &[u32; 256], out: &mut Vec<u8>, ideal: f64, plan
             }
         }
     }
-    if best as usize >= data.len() * 8 || best as f64 > ideal * 1.11 + 1024. {
+    if (best as f64) >= (data.len() * 8) as f64 * 0.97 || best as f64 > ideal * 1.04 + 512. {
         return false;
     }
     let groups = 1 << k;
@@ -180,7 +217,7 @@ pub fn put(data: &[u8], counts: &[u32; 256], out: &mut Vec<u8>, ideal: f64, plan
         *w = choice[groups - h][at];
         at = (at + (1 << *w)).min(n);
     }
-    write_groups(data, out, &syms, &ps, widths)
+    write_groups(data, out, syms, &ps, widths)
 }
 #[cfg(target_arch = "aarch64")]
 pub(crate) mod fixedpalette;
@@ -235,14 +272,15 @@ fn write_groups(
     true
 }
 #[cfg(target_arch = "aarch64")]
-unsafe fn vector<const K: usize>(
+unsafe fn vector<const K: usize, const BANKS: usize>(
     heads: &[u8],
     tail: &[u8],
     nb: usize,
     ww: &[u8; 32],
     bb: &[u8; 32],
     sy: &[u8; 256],
-    out: &mut [u8],
+    out: *mut u8,
+    n: usize,
 ) -> (usize, usize) {
     use std::arch::aarch64::*;
     unsafe {
@@ -252,25 +290,27 @@ unsafe fn vector<const K: usize>(
         let hs: [i8; 16] = std::array::from_fn(|j| -((j * K % 8) as i8));
         let hi = vld1q_u8(hi.as_ptr());
         let hs = vld1q_s8(hs.as_ptr());
+        let hi1 = vaddq_u8(hi, vdupq_n_u8(1));
+        let hs8 = vaddq_s8(hs, vdupq_n_s8(8));
         let wtab = uint8x16x2_t(vld1q_u8(ww.as_ptr()), vld1q_u8(ww.as_ptr().add(16)));
         let btab = uint8x16x2_t(vld1q_u8(bb.as_ptr()), vld1q_u8(bb.as_ptr().add(16)));
         let t0 = vld1q_u8_x4(sy.as_ptr());
         let t1 = vld1q_u8_x4(sy.as_ptr().add(64));
         let t2 = vld1q_u8_x4(sy.as_ptr().add(128));
         let t3 = vld1q_u8_x4(sy.as_ptr().add(192));
-        let mut bit = 0;
-        let mut at = 0;
-        while at + 16 <= out.len() && bit <= nb {
-            let hraw = vld1q_u8(heads.as_ptr().add(at * K / 8));
+        let mut bit = 0usize;
+        let mut at = 0usize;
+        let hptr = heads.as_ptr();
+        let tptr = tail.as_ptr();
+        let c7 = vdupq_n_u8(7);
+        let c8 = vdupq_n_s8(8);
+        let c64 = vdupq_n_u8(64);
+        let c255 = vdupq_n_u8(255);
+        while at + 16 <= n && bit <= nb {
+            let hraw = vld1q_u8(hptr.add((at * K) >> 3));
             let mut h = vshlq_u8(vqtbl1q_u8(hraw, hi), hs);
             if K == 3 || K == 5 {
-                h = vorrq_u8(
-                    h,
-                    vshlq_u8(
-                        vqtbl1q_u8(hraw, vaddq_u8(hi, vdupq_n_u8(1))),
-                        vaddq_s8(hs, vdupq_n_s8(8)),
-                    ),
-                )
+                h = vorrq_u8(h, vshlq_u8(vqtbl1q_u8(hraw, hi1), hs8));
             }
             let h = vandq_u8(h, mask);
             let w = if K == 5 {
@@ -289,31 +329,39 @@ unsafe fn vector<const K: usize>(
             scan = vaddq_u8(scan, vextq_u8::<12>(z, scan));
             scan = vaddq_u8(scan, vextq_u8::<8>(z, scan));
             let index = vaddq_u8(vsubq_u8(scan, w), vdupq_n_u8((bit & 7) as u8));
-            let p = tail.as_ptr().add(bit / 8);
+            let p = tptr.add(bit >> 3);
             bit += vgetq_lane_u8::<15>(scan) as usize;
             let off = vshrq_n_u8::<3>(index);
-            let shift = vreinterpretq_s8_u8(vandq_u8(index, vdupq_n_u8(7)));
+            let shift = vreinterpretq_s8_u8(vandq_u8(index, c7));
             let low = vshlq_u8(vqtbl1q_u8(vld1q_u8(p), off), vnegq_s8(shift));
-            let high = vshlq_u8(
-                vqtbl1q_u8(vld1q_u8(p.add(1)), off),
-                vsubq_s8(vdupq_n_s8(8), shift),
-            );
-            let field = vmvnq_u8(vshlq_u8(vdupq_n_u8(255), vreinterpretq_s8_u8(w)));
+            let high = vshlq_u8(vqtbl1q_u8(vld1q_u8(p.add(1)), off), vsubq_s8(c8, shift));
+            let field = vmvnq_u8(vshlq_u8(c255, vreinterpretq_s8_u8(w)));
             let rank = vaddq_u8(base, vandq_u8(field, vorrq_u8(low, high)));
             let mut sym = vqtbl4q_u8(t0, rank);
-            let r = vsubq_u8(rank, vdupq_n_u8(64));
-            sym = vqtbx4q_u8(sym, t1, r);
-            let r = vsubq_u8(r, vdupq_n_u8(64));
-            sym = vqtbx4q_u8(sym, t2, r);
-            let r = vsubq_u8(r, vdupq_n_u8(64));
-            sym = vqtbx4q_u8(sym, t3, r);
-            vst1q_u8(out.as_mut_ptr().add(at), sym);
+            if BANKS >= 2 {
+                let r = vsubq_u8(rank, c64);
+                sym = vqtbx4q_u8(sym, t1, r);
+                if BANKS >= 3 {
+                    let r = vsubq_u8(r, c64);
+                    sym = vqtbx4q_u8(sym, t2, r);
+                    if BANKS >= 4 {
+                        let r = vsubq_u8(r, c64);
+                        sym = vqtbx4q_u8(sym, t3, r);
+                    }
+                }
+            }
+            vst1q_u8(out.add(at), sym);
             at += 16;
         }
         (at, bit)
     }
 }
 pub fn get(p: &mut &[u8], n: usize) -> Result<Vec<u8>> {
+    let mut out = Vec::with_capacity(n);
+    get_into(p, n, &mut out)?;
+    Ok(out)
+}
+pub fn get_into(p: &mut &[u8], n: usize, out: &mut Vec<u8>) -> Result<()> {
     let k = take(p, 1)?[0] as usize;
     if !(1..=5).contains(&k) {
         return Err(bad());
@@ -341,20 +389,35 @@ pub fn get(p: &mut &[u8], n: usize) -> Result<Vec<u8>> {
         return Err(bad());
     }
     let tail = take(p, nb.div_ceil(8) + 17)?;
-    let mut out = vec![0; n];
+    out.clear();
+    out.reserve(n);
+    let out_ptr = out.as_mut_ptr();
     #[cfg(target_arch = "aarch64")]
     let (at, mut bit) = unsafe {
+        macro_rules! dispatch {
+            ($k:literal) => {
+                if ns <= 64 {
+                    vector::<$k, 1>(heads, tail, nb, &ww, &bb, &sy, out_ptr, n)
+                } else if ns <= 128 {
+                    vector::<$k, 2>(heads, tail, nb, &ww, &bb, &sy, out_ptr, n)
+                } else if ns <= 192 {
+                    vector::<$k, 3>(heads, tail, nb, &ww, &bb, &sy, out_ptr, n)
+                } else {
+                    vector::<$k, 4>(heads, tail, nb, &ww, &bb, &sy, out_ptr, n)
+                }
+            };
+        }
         match k {
-            1 => vector::<1>(heads, tail, nb, &ww, &bb, &sy, &mut out),
-            2 => vector::<2>(heads, tail, nb, &ww, &bb, &sy, &mut out),
-            3 => vector::<3>(heads, tail, nb, &ww, &bb, &sy, &mut out),
-            4 => vector::<4>(heads, tail, nb, &ww, &bb, &sy, &mut out),
-            _ => vector::<5>(heads, tail, nb, &ww, &bb, &sy, &mut out),
+            1 => dispatch!(1),
+            2 => dispatch!(2),
+            3 => dispatch!(3),
+            4 => dispatch!(4),
+            _ => dispatch!(5),
         }
     };
     #[cfg(not(target_arch = "aarch64"))]
     let (at, mut bit) = (0, 0);
-    for (j, dest) in out.iter_mut().enumerate().skip(at) {
+    for j in at..n {
         if bit > nb {
             return Err(bad());
         }
@@ -365,12 +428,13 @@ pub fn get(p: &mut &[u8], n: usize) -> Result<Vec<u8>> {
         let u = u16::from_le_bytes(tail[bit / 8..bit / 8 + 2].try_into().unwrap());
         let rank = bb[h].wrapping_add(((u >> (bit & 7)) & ((1 << w) - 1)) as u8);
         bit += w as usize;
-        *dest = sy[rank as usize]
+        unsafe { *out_ptr.add(j) = sy[rank as usize] };
     }
     if bit != nb {
         return Err(bad());
     }
-    Ok(out)
+    unsafe { out.set_len(n) };
+    Ok(())
 }
 #[cfg(test)]
 mod tests {

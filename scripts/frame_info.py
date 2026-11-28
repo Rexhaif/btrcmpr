@@ -32,6 +32,17 @@ NAMES = {
     50: "shared phrase dictionary and first token stream",
     51: "shared dictionary token stream",
     63: "learned 16-bit row predictor",
+    64: "JPEG scan without stuffed zeroes",
+    65: "byte columns",
+    67: "row difference dictionary",
+    68: "fixed-width line dictionary",
+    69: "floating point grid and exact residuals",
+    70: "x86 relative branch targets",
+    71: "variable-length table rows",
+    72: "PDF text spacing",
+    73: "compressed PDF streams",
+    74: "byte matches with 16-bit distances",
+    66: "packed 16-bit deltas",
 }
 
 

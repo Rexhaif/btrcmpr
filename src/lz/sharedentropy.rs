@@ -1,3 +1,4 @@
+#![allow(dead_code)]
 // The middle block supplies each region’s entropy model. Blocks decode independently.
 use super::{Streams, emitoffset};
 use crate::{Frame, Result, ans, compress_with_block, palette::fixedpalette::Model};
@@ -46,28 +47,14 @@ fn encode(s: &[u8], r: &Region) -> Vec<u8> {
     if crate::pixel::detect(s) {
         return bounded(crate::pixel::encode_level(s, 1), s);
     }
-
-    let (mut st, anchor) = emitoffset::parsed::<35, 0>(s, 5, (2, 1));
-    st.lits.extend_from_slice(&s[anchor..]);
-    finish(s, &mut st, &r.models)
+    with_worker_buffers(s, r)
 }
-#[cfg(test)]
 fn with_worker_buffers(s: &[u8], r: &Region) -> Vec<u8> {
     thread_local! {
         static SLOTS: std::cell::RefCell<Streams> = std::cell::RefCell::new(Streams::new());
     }
     SLOTS.with_borrow_mut(|st| {
-        for v in [
-            &mut st.lits,
-            &mut st.offs,
-            &mut st.tag,
-            &mut st.lens,
-            &mut st.low,
-            &mut st.mid,
-            &mut st.far,
-        ] {
-            v.clear();
-        }
+        st.clear_reuse();
         let anchor = emitoffset::parsed_into::<35, 0>(s, 5, (2, 1), st);
         st.lits.extend_from_slice(&s[anchor..]);
         finish(s, st, &r.models)
